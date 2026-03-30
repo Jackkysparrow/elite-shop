@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Details</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#f4f4f4;}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+padding:20px;
+gap:20px;
+}
+
+.images img{
+width:350px;
+border-radius:8px;
+}
+
+.info{
+flex:1;
+}
+
+.variant{
+background:#eee;
+padding:8px;
+margin:5px;
+display:inline-block;
+cursor:pointer;
+border-radius:4px;
+}
+
+button{
+background:#ff9800;
+border:none;
+padding:12px;
+color:white;
+cursor:pointer;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="images">
+<img id="img">
+</div>
+
+<div class="info">
+<h2 id="name"></h2>
+<h3 id="price"></h3>
+
+<h4>Variants</h4>
+<div id="variants"></div>
+
+<button onclick="addCart()">Add To Cart</button>
+</div>
+
+</div>
+
+<script>
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+
+const data={
+
+"iPhone 12":{
+price:49999,
+img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab",
+variants:["64GB","128GB","256GB"]
+},
+
+"Cotton Shirt":{
+price:1299,
+img:"https://images.unsplash.com/photo-1521334884684-d80222895322",
+variants:["S","M","L","XL"]
+},
+
+"Denim Jeans":{
+price:1799,
+img:"https://images.unsplash.com/photo-1542272605-1e2c6c8c0c10",
+variants:["30","32","34","36"]
+}
+
+};
+
+const product=new URLSearchParams(location.search).get("product");
+
+document.getElementById("name").innerText=product;
+document.getElementById("img").src=data[product].img;
+document.getElementById("price").innerText="₹"+data[product].price;
+
+data[product].variants.forEach(v=>{
+document.getElementById("variants").innerHTML+=
+`<span class="variant">${v}</span>`;
+});
+
+function addCart(){
+
+if(!localStorage.getItem("loggedIn")){
+alert("Please login first");
+return;
+}
+
+cart.push({
+name:product,
+price:data[product].price
+});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+alert("Added to Cart");
+}
+</script>
+
+</body>
+</html>

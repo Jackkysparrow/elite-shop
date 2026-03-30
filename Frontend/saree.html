@@ -1,0 +1,207 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blazers</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:linear-gradient(to right,#141e30,#243b55);
+  color:white;
+}
+
+h1{
+  text-align:center;
+  padding:20px;
+  color:#ffd700;
+}
+
+#count{
+  text-align:center;
+}
+
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  width:250px;
+  background:rgba(255,255,255,0.08);
+  border-radius:15px;
+  padding:15px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 20px gold;
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.info{
+  font-size:13px;
+  color:#ccc;
+  text-align:left;
+  margin-top:3px;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:gold;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ffcc00;
+}
+
+.cart-btn{
+  display:block;
+  margin:20px auto;
+  width:200px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Sarees</h1>
+<h3 id="count">Cart: 0</h3>
+
+<div class="container" id="products"></div>
+
+<button class="cart-btn" onclick="goCart()">Go to Cart</button>
+
+<script>
+
+/* 🔥 LOGIN CHECK */
+const userId = localStorage.getItem("userId");
+
+if(!userId){
+  alert("Please login first");
+  window.location.href="login.html";
+}
+
+/* 🔥 PRODUCTS (SAREE REPLACED) */
+const saree= [
+{id:1,name:"Silk Saree",price:3000,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c",brand:"Kanchipuram",fabric:"Silk",rating:"4.8⭐",info:"Traditional silk saree"},
+{id:2,name:"Cotton Saree",price:1500,img:"https://images.unsplash.com/photo-1593032465171-8a3c4f3c89c9",brand:"FabIndia",fabric:"Cotton",rating:"4.4⭐",info:"Comfortable daily wear"},
+{id:3,name:"Designer Saree",price:5000,img:"https://images.unsplash.com/photo-1583391733956-6c78276477e9",brand:"Sabyasachi",fabric:"Net",rating:"4.9⭐",info:"Luxury designer saree"},
+{id:4,name:"Banarasi Saree",price:4500,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c",brand:"Banarasi",fabric:"Silk",rating:"4.7⭐",info:"Rich traditional look"},
+{id:5,name:"Georgette Saree",price:2200,img:"https://images.unsplash.com/photo-1593032465171-8a3c4f3c89c9",brand:"Biba",fabric:"Georgette",rating:"4.3⭐",info:"Lightweight stylish saree"},
+
+{id:6,name:"Chiffon Saree",price:2000,img:"https://images.unsplash.com/photo-1583391733956-6c78276477e9",brand:"W",fabric:"Chiffon",rating:"4.2⭐",info:"Soft & flowy"},
+{id:7,name:"Party Wear Saree",price:3500,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c",brand:"Manyavar",fabric:"Net",rating:"4.6⭐",info:"Perfect for parties"},
+{id:8,name:"Wedding Saree",price:8000,img:"https://images.unsplash.com/photo-1583391733956-6c78276477e9",brand:"Sabyasachi",fabric:"Silk",rating:"5⭐",info:"Bridal collection"},
+{id:9,name:"Printed Saree",price:1800,img:"https://images.unsplash.com/photo-1593032465171-8a3c4f3c89c9",brand:"Zudio",fabric:"Cotton",rating:"4.1⭐",info:"Casual printed"},
+{id:10,name:"Casual Saree",price:1600,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c",brand:"Pantaloons",fabric:"Cotton",rating:"4.0⭐",info:"Daily wear"},
+
+{id:11,name:"Linen Saree",price:2500,img:"https://images.unsplash.com/photo-1583391733956-6c78276477e9",brand:"FabIndia",fabric:"Linen",rating:"4.5⭐",info:"Premium linen"},
+{id:12,name:"Embroidered Saree",price:4000,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c",brand:"Biba",fabric:"Net",rating:"4.6⭐",info:"Elegant embroidery"},
+{id:13,name:"Festival Saree",price:3000,img:"https://images.unsplash.com/photo-1583391733956-6c78276477e9",brand:"W",fabric:"Silk",rating:"4.7⭐",info:"Festive collection"},
+{id:14,name:"Winter Saree",price:3500,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c",brand:"Manyavar",fabric:"Silk Blend",rating:"4.4⭐",info:"Warm & stylish"},
+{id:15,name:"Summer Saree",price:1800,img:"https://images.unsplash.com/photo-1593032465171-8a3c4f3c89c9",brand:"Zudio",fabric:"Cotton",rating:"4.2⭐",info:"Lightweight"},
+
+{id:16,name:"Traditional Saree",price:3200,img:"https://images.unsplash.com/photo-1583391733956-6c78276477e9",brand:"Kanchipuram",fabric:"Silk",rating:"4.8⭐",info:"Classic traditional"},
+{id:17,name:"Modern Saree",price:2700,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c",brand:"Pantaloons",fabric:"Georgette",rating:"4.3⭐",info:"Modern style"},
+{id:18,name:"Premium Saree",price:6000,img:"https://images.unsplash.com/photo-1583391733956-6c78276477e9",brand:"Armani",fabric:"Silk",rating:"4.9⭐",info:"High-end fashion"},
+{id:19,name:"Office Wear Saree",price:2200,img:"https://images.unsplash.com/photo-1593032465171-8a3c4f3c89c9",brand:"FabIndia",fabric:"Cotton",rating:"4.4⭐",info:"Office wear"},
+{id:20,name:"Luxury Saree",price:9000,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c",brand:"Gucci",fabric:"Silk",rating:"5⭐",info:"Top luxury"}
+];
+
+/* 🔥 RENDER */
+function renderProducts(){
+let html="";
+blazers.forEach(p=>{
+html+=`
+<div class="card">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+
+<div class="info">Brand: ${p.brand}</div>
+<div class="info">Fabric: ${p.fabric}</div>
+<div class="info">Rating: ${p.rating}</div>
+<div class="info">${p.info}</div>
+
+<button onclick="add(${p.id})">Add to Cart</button>
+</div>
+`;
+});
+document.getElementById("products").innerHTML=html;
+}
+
+/* 🔥 बाकी code SAME */
+function add(id){
+
+const userId = localStorage.getItem("userId");
+
+if(!userId){
+  alert("Login first");
+  return;
+}
+
+const item = blazers.find(p=>p.id===id);
+
+console.log("Sending:", userId, item);
+
+fetch("http://localhost:3000/api/cart/add",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+userId,
+product:{
+name:item.name,
+price:item.price
+}
+})
+})
+.then(res=>res.json())
+.then(data=>{
+alert("Added to cart ✅");
+loadCount();
+})
+.catch(err=>{
+console.log(err);
+alert("Error ❌");
+});
+}
+
+function loadCount(){
+fetch(`http://localhost:3000/api/cart/${userId}`)
+.then(res=>res.json())
+.then(data=>{
+let total=0;
+(data.products||[]).forEach(p=>total+=p.qty);
+document.getElementById("count").innerText="Cart: "+total;
+});
+}
+
+function goCart(){
+window.location.href="cart.html";
+}
+
+renderProducts();
+loadCount();
+
+</script>
+
+</body>
+</html>

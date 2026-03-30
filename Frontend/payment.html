@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment - Elite Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#020617,#0f172a,#1e3a8a);
+    color:white;
+}
+
+header{
+    background:rgba(0,0,0,0.5);
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+}
+
+.container{
+    max-width:900px;
+    margin:30px auto;
+    padding:20px;
+}
+
+.card{
+    background:rgba(15,23,42,0.9);
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    backdrop-filter:blur(10px);
+}
+
+h2{
+    margin-top:0;
+    color:#93c5fd;
+}
+
+.payment-option{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px;
+    border-radius:10px;
+    margin:10px 0;
+    border:1px solid rgba(255,255,255,0.15);
+    cursor:pointer;
+}
+
+.payment-option:hover{
+    background:rgba(59,130,246,0.2);
+}
+
+.payment-option:has(input:checked){
+    background:rgba(59,130,246,0.25);
+    border-color:#3b82f6;
+}
+
+.left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.payment-option img{
+    width:40px;
+}
+
+input[type="radio"]{
+    accent-color:#3b82f6;
+    transform:scale(1.2);
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    border:none;
+    background:#020617;
+    color:white;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+</style>
+</head>
+
+<body>
+
+<header>Elite Shop - Payment</header>
+
+<div class="container">
+
+<!-- ORDER SUMMARY -->
+<div class="card">
+<h2>Order Summary</h2>
+<div id="orderDetails"></div>
+</div>
+
+<!-- ADDRESS -->
+<div class="card">
+<h2>Shipping Address</h2>
+<div id="addressDetails"></div>
+</div>
+
+<!-- PAYMENT -->
+<div class="card">
+<h2>Payment Method</h2>
+
+<label class="payment-option">
+<div class="left">
+<input type="radio" name="payment" value="card">
+<img src="https://img.icons8.com/color/48/bank-card-back-side.png">
+<span>Credit / Debit Card</span>
+</div>
+</label>
+
+<div id="cardForm" style="display:none;">
+<input type="text" placeholder="Card Number">
+<input type="text" placeholder="Card Holder Name">
+<input type="text" placeholder="Expiry (MM/YY)">
+<input type="text" placeholder="CVV">
+</div>
+
+<label class="payment-option">
+<div class="left">
+<input type="radio" name="payment" value="upi">
+<img src="https://img.icons8.com/color/48/google-pay.png">
+<span>UPI Payment</span>
+</div>
+</label>
+
+<div id="upiOptions" style="display:none;">
+<select>
+<option>Select UPI App</option>
+<option>Google Pay</option>
+<option>PhonePe</option>
+<option>Paytm</option>
+</select>
+<input type="text" placeholder="Enter UPI ID">
+</div>
+
+<label class="payment-option">
+<div class="left">
+<input type="radio" name="payment" value="cod">
+<img src="https://img.icons8.com/color/48/cash-in-hand.png">
+<span>Cash on Delivery</span>
+</div>
+</label>
+
+</div>
+
+<button onclick="placeOrder()">Place Order</button>
+
+</div>
+
+<script>
+
+// 🔥 GET DATA
+const shippingData = JSON.parse(localStorage.getItem("shippingData"));
+console.log("Shipping Data:", shippingData);
+
+// LOAD DATA
+function loadData(){
+    const orderDiv = document.getElementById("orderDetails");
+    const addressDiv = document.getElementById("addressDetails");
+
+    if(!shippingData){
+        orderDiv.innerHTML = "<p>No Order Data</p>";
+        addressDiv.innerHTML = "<p>No Address Data</p>";
+        return;
+    }
+
+    const item = shippingData.item || {};
+
+    const price = item.price || 0;
+    const qty = item.qty || 1;
+    const total = price * qty;
+
+    // ✅ ORDER SUMMARY (FIXED)
+    orderDiv.innerHTML = `
+        <p><b>${item.name || "Product"}</b></p>
+        <p>Price: ₹${price}</p>
+        <p>Quantity: ${qty}</p>
+        <p style="color:#93c5fd;"><b>Total: ₹${total}</b></p>
+    `;
+
+    // ✅ ADDRESS
+    addressDiv.innerHTML = `
+        <p><b>${shippingData.fullName || ""}</b></p>
+        <p>${shippingData.address1 || ""}</p>
+        <p>${shippingData.address2 || ""}</p>
+        <p>${shippingData.city || ""}, ${shippingData.state || ""}</p>
+        <p>${shippingData.pincode || ""}</p>
+        <p>📞 ${shippingData.phone || ""}</p>
+    `;
+}
+
+// PAYMENT TOGGLE
+document.querySelectorAll("input[name='payment']").forEach(r=>{
+    r.addEventListener("change", function(){
+        document.getElementById("cardForm").style.display="none";
+        document.getElementById("upiOptions").style.display="none";
+
+        if(this.value==="card"){
+            document.getElementById("cardForm").style.display="block";
+        }
+        if(this.value==="upi"){
+            document.getElementById("upiOptions").style.display="block";
+        }
+    });
+});
+
+// PLACE ORDER
+function placeOrder(){
+    const payment = document.querySelector("input[name='payment']:checked");
+
+    if(!payment){
+        alert("Select payment method");
+        return;
+    }
+
+    alert("🎉 Order Placed Successfully!");
+
+    localStorage.clear();
+    window.location.href="home.html";
+}
+
+// INIT
+loadData();
+
+</script>
+
+</body>
+</html>

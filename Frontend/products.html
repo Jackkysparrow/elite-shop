@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Elite Shop Categories</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:#111;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+.categories{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.category{
+background:white;
+padding:15px;
+border-radius:8px;
+text-align:center;
+cursor:pointer;
+box-shadow:0 0 5px rgba(0,0,0,0.2);
+}
+
+.category:hover{
+transform:scale(1.05);
+}
+
+.category img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:6px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h2>Elite Shop Categories</h2>
+</header>
+
+<div class="categories">
+
+<div class="category" onclick="openCat('shirts')">
+<img src="https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg">
+<h3>Shirts</h3>
+</div>
+
+<div class="category" onclick="openCat('jeans')">
+<img src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg">
+<h3>Jeans</h3>
+</div>
+
+<div class="category" onclick="openCat('blazers')">
+<img src="https://images.pexels.com/photos/532220/pexels-photo-532220.jpeg">
+<h3>Blazers</h3>
+</div>
+
+</div>
+
+<script>
+
+function openCat(cat){
+
+window.location.href="category_products.html?cat="+cat;
+
+}
+
+</script>
+
+</body>
+</html>

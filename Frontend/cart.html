@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(to right,#141e30,#243b55);
+color:white;
+}
+
+h1{
+text-align:center;
+padding:20px;
+color:#ffd700;
+}
+
+#list{
+display:flex;
+flex-direction:column;
+gap:20px;
+padding:20px;
+max-width:600px;
+margin:auto;
+}
+
+.card{
+display:flex;
+align-items:center;
+gap:15px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+padding:15px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.5);
+}
+
+.card img{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.info{
+flex:1;
+}
+
+.info h3{
+margin:5px 0;
+color:#ffd700;
+}
+
+.info p{
+margin:5px 0;
+}
+
+.btns{
+margin-top:10px;
+}
+
+button{
+padding:6px 12px;
+border:none;
+border-radius:20px;
+margin:5px 5px 5px 0;
+cursor:pointer;
+font-weight:bold;
+}
+
+.add{background:linear-gradient(45deg,#00ffcc,#00cc99);}
+.remove{background:linear-gradient(45deg,#66ccff,#3399ff);}
+.delete{background:linear-gradient(45deg,#999,#666);}
+.buy{
+background:linear-gradient(45deg,#ffd700,#ffae00);
+margin-top:10px;
+}
+
+#total{
+text-align:center;
+padding:20px;
+font-size:22px;
+color:#00ffcc;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🛒 My Cart</h1>
+
+<div id="list"></div>
+<h2 id="total"></h2>
+
+<script>
+
+const userId = localStorage.getItem("userId");
+
+/* ❌ USER NOT LOGIN */
+if(!userId){
+alert("Please login first");
+window.location.href="login.html";
+}
+
+let cart=[];
+
+/* ================= LOAD CART ================= */
+function loadCart(){
+fetch(`http://localhost:3000/api/cart/${userId}`)
+.then(res=>res.json())
+.then(data=>{
+cart = data.products || [];
+render();
+});
+}
+
+/* ================= RENDER ================= */
+function render(){
+let html="";
+let total=0;
+
+if(cart.length === 0){
+html = "<h2 style='text-align:center;'>Cart is empty 🛒</h2>";
+document.getElementById("list").innerHTML = html;
+document.getElementById("total").innerText = "";
+return;
+}
+
+cart.forEach((p,i)=>{
+total += p.price * p.qty;
+
+html += `
+<div class="card">
+
+<img src="${p.image || 'https://via.placeholder.com/150'}">
+
+<div class="info">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+<p>Qty: ${p.qty}</p>
+
+<div class="btns">
+<button class="add" onclick="change(${i},1)">+</button>
+<button class="remove" onclick="change(${i},-1)">-</button>
+<button class="delete" onclick="removeItem(${i})">Delete</button>
+</div>
+
+<button class="buy" onclick="buyItem(${i})">Buy Now</button>
+
+</div>
+
+</div>
+`;
+});
+
+document.getElementById("list").innerHTML = html;
+document.getElementById("total").innerText = "Total: ₹" + total;
+}
+
+/* ================= CHANGE QTY ================= */
+function change(i,val){
+cart[i].qty += val;
+
+if(cart[i].qty < 1){
+cart[i].qty = 1;
+}
+
+updateCart();
+}
+
+/* ================= DELETE ================= */
+function removeItem(i){
+cart.splice(i,1);
+updateCart();
+}
+
+/* ================= BUY NOW ================= */
+function buyItem(i){
+localStorage.setItem("selectedItem", JSON.stringify(cart[i]));
+window.location.href = "address.html";
+}
+
+/* ================= UPDATE DB ================= */
+function updateCart(){
+fetch(`http://localhost:3000/api/cart/${userId}`,{
+method:"PUT",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({products:cart})
+})
+.then(()=>{
+render();
+});
+}
+
+/* ================= INIT ================= */
+loadCart();
+
+</script>
+
+</body>
+</html>

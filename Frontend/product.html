@@ -1,0 +1,22 @@
+<!-- productDetail.html -->
+<div id="productDetail"></div>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const category = params.get("category");
+const subcategory = params.get("subcategory");
+const id = parseInt(params.get("id"));
+
+const p = products[category][subcategory].find(item => item.id === id);
+
+const container = document.getElementById("productDetail");
+container.innerHTML = `
+    <h1>${p.name}</h1>
+    <img src="${p.img}" width="200">
+    <p>Price: ₹${p.price}</p>
+    <p>Detailed description about ${p.name} here...</p>
+    <button onclick="addToCart(${p.id},'${p.name}',${p.price})">Add to Cart</button>
+`;
+</script>

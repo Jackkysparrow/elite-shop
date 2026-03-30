@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Elite Shop Products</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f4f4f4;
+}
+
+header{
+background:#111;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+}
+
+.products{
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:15px;
+}
+
+.product{
+background:white;
+padding:12px;
+border-radius:6px;
+box-shadow:0 0 5px rgba(0,0,0,0.2);
+}
+
+.product img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:5px;
+}
+
+.product h4{
+margin:6px 0;
+}
+
+.product p{
+margin:3px 0;
+font-size:14px;
+}
+
+button{
+width:100%;
+background:#2196f3;
+color:white;
+border:none;
+padding:10px;
+border-radius:5px;
+cursor:pointer;
+margin-top:5px;
+}
+
+button:hover{
+background:#0b7dda;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2 id="title">Products</h2>
+
+<button onclick="history.back()">⬅ Back</button>
+
+</header>
+
+<div class="products" id="products"></div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const items = {
+
+/* SHIRTS */
+
+shirts:[
+
+{n:"Cotton Formal Shirt",b:"Raymond",d:"Premium cotton formal shirt perfect for office wear.",p:1299,i:"https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg"},
+{n:"Casual Check Shirt",b:"Levis",d:"Comfortable casual check shirt.",p:1499,i:"https://images.pexels.com/photos/428340/pexels-photo-428340.jpeg"},
+{n:"Slim Fit Shirt",b:"Peter England",d:"Slim fit stylish shirt.",p:1399,i:"https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg"},
+{n:"Denim Shirt",b:"Wrangler",d:"Blue denim shirt.",p:1799,i:"https://images.pexels.com/photos/6311392/pexels-photo-6311392.jpeg"},
+{n:"Printed Shirt",b:"Allen Solly",d:"Trendy printed shirt.",p:1599,i:"https://images.pexels.com/photos/769733/pexels-photo-769733.jpeg"},
+{n:"Party Wear Shirt",b:"Zara",d:"Stylish party wear shirt.",p:1899,i:"https://images.pexels.com/photos/532220/pexels-photo-532220.jpeg"},
+{n:"Half Sleeve Shirt",b:"H&M",d:"Summer half sleeve shirt.",p:999,i:"https://images.pexels.com/photos/1040424/pexels-photo-1040424.jpeg"},
+{n:"Linen Shirt",b:"Van Heusen",d:"Breathable linen shirt.",p:1699,i:"https://images.pexels.com/photos/428340/pexels-photo-428340.jpeg"},
+{n:"Striped Shirt",b:"UCB",d:"Classic striped shirt.",p:1499,i:"https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg"},
+{n:"Oxford Shirt",b:"Tommy Hilfiger",d:"Premium oxford shirt.",p:2299,i:"https://images.pexels.com/photos/532220/pexels-photo-532220.jpeg"}
+
+],
+
+/* JEANS */
+
+jeans:[
+
+{n:"Blue Slim Fit Jeans",b:"Levis",d:"Classic blue slim fit denim jeans.",p:1999,i:"https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg"},
+{n:"Black Stretch Jeans",b:"Wrangler",d:"Stretchable black jeans.",p:2199,i:"https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg"},
+{n:"Ripped Jeans",b:"H&M",d:"Trendy ripped jeans.",p:2399,i:"https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg"},
+{n:"Straight Fit Jeans",b:"Levis",d:"Straight fit denim jeans.",p:2099,i:"https://images.pexels.com/photos/404168/pexels-photo-404168.jpeg"},
+{n:"Dark Wash Jeans",b:"UCB",d:"Dark wash stylish jeans.",p:2299,i:"https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg"},
+{n:"Casual Denim Jeans",b:"Spykar",d:"Comfort daily wear jeans.",p:1899,i:"https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg"},
+{n:"Skinny Fit Jeans",b:"Pepe Jeans",d:"Skinny fit jeans.",p:2499,i:"https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg"},
+{n:"Light Blue Jeans",b:"Wrangler",d:"Light shade fashionable jeans.",p:1999,i:"https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg"},
+{n:"Regular Fit Jeans",b:"Levis",d:"Regular fit jeans.",p:1799,i:"https://images.pexels.com/photos/404168/pexels-photo-404168.jpeg"},
+{n:"Premium Denim Jeans",b:"Diesel",d:"High quality denim jeans.",p:3299,i:"https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg"}
+
+],
+
+/* BLAZERS */
+
+blazers:[
+
+{n:"Formal Office Blazer",b:"Raymond",d:"Elegant office blazer.",p:3499,i:"https://images.pexels.com/photos/532220/pexels-photo-532220.jpeg"},
+{n:"Slim Fit Blazer",b:"Van Heusen",d:"Slim fit stylish blazer.",p:3999,i:"https://images.pexels.com/photos/2065202/pexels-photo-2065202.jpeg"},
+{n:"Party Wear Blazer",b:"Zara",d:"Luxury party blazer.",p:4499,i:"https://images.pexels.com/photos/3771069/pexels-photo-3771069.jpeg"},
+{n:"Classic Black Blazer",b:"Allen Solly",d:"Classic black blazer.",p:4299,i:"https://images.pexels.com/photos/532220/pexels-photo-532220.jpeg"},
+{n:"Casual Blazer",b:"H&M",d:"Smart casual blazer.",p:3299,i:"https://images.pexels.com/photos/2065202/pexels-photo-2065202.jpeg"},
+{n:"Wedding Blazer",b:"Manyavar",d:"Premium wedding blazer.",p:5999,i:"https://images.pexels.com/photos/3771069/pexels-photo-3771069.jpeg"},
+{n:"Grey Formal Blazer",b:"Raymond",d:"Grey office blazer.",p:3899,i:"https://images.pexels.com/photos/532220/pexels-photo-532220.jpeg"},
+{n:"Designer Blazer",b:"Louis Philippe",d:"Designer blazer.",p:5499,i:"https://images.pexels.com/photos/2065202/pexels-photo-2065202.jpeg"},
+{n:"Winter Blazer",b:"Zara",d:"Warm winter blazer.",p:4799,i:"https://images.pexels.com/photos/3771069/pexels-photo-3771069.jpeg"},
+{n:"Luxury Blazer",b:"Gucci",d:"Premium luxury blazer.",p:8999,i:"https://images.pexels.com/photos/532220/pexels-photo-532220.jpeg"}
+
+]
+
+};
+
+/* GET CATEGORY */
+
+const cat = new URLSearchParams(window.location.search).get("cat");
+
+document.getElementById("title").innerText = cat.toUpperCase();
+
+const container = document.getElementById("products");
+
+/* SHOW PRODUCTS */
+
+items[cat].forEach(x=>{
+
+container.innerHTML += `
+<div class="product">
+
+<img src="${x.i}">
+
+<h4>${x.n}</h4>
+
+<p><b>Brand:</b> ${x.b}</p>
+
+<p>${x.d}</p>
+
+<p><b>Price: ₹${x.p}</b></p>
+
+<button onclick="add('${x.n}',${x.p})">Add to Cart</button>
+
+</div>
+`;
+
+});
+
+/* ADD TO CART */
+
+function add(n,p){
+
+cart.push({name:n,price:p});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+alert("Added to cart");
+
+}
+
+</script>
+
+</body>
+</html>

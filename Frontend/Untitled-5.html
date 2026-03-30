@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Elite Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(to right,#0f2027,#203a43,#2c5364);
+color:white;
+}
+header{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:100;
+}
+.logoBox{display:flex;align-items:center;gap:12px;}
+.logoBox img{height:55px;width:55px;border-radius:10px;object-fit:cover;box-shadow:0 0 15px gold;}
+.logoBox h1{margin:0;color:#ffd700;}
+nav{display:flex;gap:12px;align-items:center;}
+nav input{padding:8px;border-radius:20px;border:none;width:220px;}
+nav button{padding:8px 15px;border:none;border-radius:20px;cursor:pointer;font-weight:bold;}
+.login{background:#ffcc33;}
+.register{background:#7dd3fc;}
+.cart{background:#92fe9d;}
+section{padding:40px;max-width:1200px;margin:auto;}
+.category{
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:20px;
+margin-bottom:50px;
+box-shadow:0 5px 20px rgba(0,0,0,0.4);
+text-align:center;
+}
+.category h2{color:#ffd700;margin-bottom:25px;}
+.subcats{display:flex;flex-wrap:wrap;gap:25px;justify-content:center;}
+.subcat{
+flex:0 1 250px;
+border-radius:15px;
+overflow:hidden;
+cursor:pointer;
+position:relative;
+transition:0.4s;
+box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+.subcat img{width:100%;height:180px;object-fit:cover;transition:0.5s;}
+.subcat:hover img{transform:scale(1.15);}
+.subcat p{position:absolute;bottom:12px;left:15px;font-weight:bold;}
+.subcat:hover{box-shadow:0 0 25px #ffd700;transform:translateY(-8px);}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logoBox">
+<img src="WhatsApp Image 2026-02-09 at 12.42.21 PM.jpeg">
+<h1>Elite Shop</h1>
+</div>
+
+<nav>
+<input type="text" id="searchBox" placeholder="Search products..." onkeyup="searchProducts()">
+<button class="login" onclick="openLogin()">Login</button>
+<button class="register" onclick="openRegister()">Registration</button>
+<button class="cart" onclick="viewCart()">Cart</button>
+</nav>
+</header>
+
+<section>
+
+<div class="category">
+<h2>Fashion</h2>
+<div class="subcats">
+<div class="subcat" onclick="needLogin()"><img src="img/mfashion.jpg"><p>Men's Clothing</p></div>
+<div class="subcat" onclick="needLogin()"><img src="img/wfashion.jpg"><p>Women's Clothing</p></div>
+<div class="subcat" onclick="needLogin()"><img src="img/faccessories.jpg"><p>Accessories</p></div>
+</div>
+</div>
+
+<div class="category">
+<h2>Electronics</h2>
+<div class="subcats">
+<div class="subcat" onclick="needLogin()"><img src="img/mobile.jpg"><p>Mobiles</p></div>
+<div class="subcat" onclick="needLogin()"><img src="img/laptop.jpg"><p>Laptops</p></div>
+<div class="subcat" onclick="needLogin()"><img src="img/eaccessories.jpg"><p>Accessories</p></div>
+</div>
+</div>
+
+</section>
+
+<script>
+function openLogin(){window.location.href="login.html";}
+function openRegister(){window.location.href="register.html";}
+
+function viewCart(){
+alert("Login Needed To Access Cart");
+window.location.href="login.html";
+}
+
+function needLogin(){
+alert("Please Login To View Products");
+window.location.href="login.html";
+}
+
+function searchProducts(){
+let value=document.getElementById("searchBox").value.toLowerCase();
+let cats=document.querySelectorAll(".subcat");
+cats.forEach(cat=>{
+let text=cat.innerText.toLowerCase();
+cat.style.display=text.includes(value)?"block":"none";
+});
+}
+</script>
+
+</body>
+</html>

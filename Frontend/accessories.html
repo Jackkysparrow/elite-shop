@@ -1,0 +1,204 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blazers</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:linear-gradient(to right,#141e30,#243b55);
+  color:white;
+}
+
+h1{
+  text-align:center;
+  padding:20px;
+  color:#ffd700;
+}
+
+#count{
+  text-align:center;
+}
+
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  width:250px;
+  background:rgba(255,255,255,0.08);
+  border-radius:15px;
+  padding:15px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 20px gold;
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.info{
+  font-size:13px;
+  color:#ccc;
+  text-align:left;
+  margin-top:3px;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:gold;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ffcc00;
+}
+
+.cart-btn{
+  display:block;
+  margin:20px auto;
+  width:200px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Blazers</h1>
+<h3 id="count">Cart: 0</h3>
+
+<div class="container" id="products"></div>
+
+<button class="cart-btn" onclick="goCart()">Go to Cart</button>
+
+<script>
+
+/* 🔥 LOGIN CHECK */
+const userId = localStorage.getItem("userId");
+
+if(!userId){
+  alert("Please login first");
+  window.location.href="login.html";
+}
+
+/* 🔥 PRODUCTS (Accessories replace केले) */
+const accessories = [
+{id:1,name:"Leather Belt",price:800,img:"https://images.unsplash.com/photo-1600180758890-6b94519a8ba6",brand:"Levis",fabric:"Leather",rating:"4.5⭐",info:"Durable stylish belt"},
+{id:2,name:"Sunglasses",price:1200,img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083",brand:"RayBan",fabric:"Plastic",rating:"4.7⭐",info:"UV protected"},
+{id:3,name:"Wrist Watch",price:2500,img:"https://images.unsplash.com/photo-1518546305927-5a555bb7020d",brand:"Fossil",fabric:"Steel",rating:"4.6⭐",info:"Premium watch"},
+{id:4,name:"Wallet",price:900,img:"https://images.unsplash.com/photo-1585386959984-a4155224a1ad",brand:"Woodland",fabric:"Leather",rating:"4.4⭐",info:"Compact wallet"},
+{id:5,name:"Cap",price:500,img:"https://images.unsplash.com/photo-1521369909029-2afed882baee",brand:"Nike",fabric:"Cotton",rating:"4.3⭐",info:"Casual cap"},
+
+{id:6,name:"Backpack",price:1800,img:"https://images.unsplash.com/photo-1514477917009-389c76a86b68",brand:"Skybags",fabric:"Polyester",rating:"4.5⭐",info:"Travel friendly"},
+{id:7,name:"Bracelet",price:700,img:"https://images.unsplash.com/photo-1518552784525-4b3b9c8e6c3c",brand:"Titan",fabric:"Metal",rating:"4.2⭐",info:"Trendy accessory"},
+{id:8,name:"Tie",price:600,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",brand:"Van Heusen",fabric:"Silk",rating:"4.4⭐",info:"Formal wear"},
+{id:9,name:"Perfume",price:2200,img:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9",brand:"Armani",fabric:"Liquid",rating:"4.8⭐",info:"Long lasting fragrance"},
+{id:10,name:"Ring",price:1500,img:"https://images.unsplash.com/photo-1515562141207-7a88fb7ce338",brand:"Tanishq",fabric:"Gold",rating:"4.7⭐",info:"Premium ring"},
+
+{id:11,name:"Scarf",price:900,img:"https://images.unsplash.com/photo-1516826957135-700dedea698c",brand:"Zara",fabric:"Wool",rating:"4.3⭐",info:"Warm & stylish"},
+{id:12,name:"Handbag",price:2000,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3",brand:"Baggit",fabric:"Leather",rating:"4.5⭐",info:"Elegant bag"},
+{id:13,name:"Earrings",price:1100,img:"https://images.unsplash.com/photo-1585386959984-a4155224a1ad",brand:"Tanishq",fabric:"Gold",rating:"4.6⭐",info:"Beautiful design"},
+{id:14,name:"Necklace",price:3000,img:"https://images.unsplash.com/photo-1617038260897-41a1f14a8ca2",brand:"Kalyan",fabric:"Gold",rating:"4.8⭐",info:"Luxury jewelry"},
+{id:15,name:"Hair Band",price:300,img:"https://images.unsplash.com/photo-1585238342024-78d387f4a707",brand:"H&M",fabric:"Cloth",rating:"4.1⭐",info:"Daily use"},
+
+{id:16,name:"Gloves",price:700,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",brand:"Zudio",fabric:"Wool",rating:"4.2⭐",info:"Winter gloves"},
+{id:17,name:"Socks",price:400,img:"https://images.unsplash.com/photo-1585386959984-a4155224a1ad",brand:"Nike",fabric:"Cotton",rating:"4.3⭐",info:"Comfort wear"},
+{id:18,name:"Keychain",price:200,img:"https://images.unsplash.com/photo-1585386959984-a4155224a1ad",brand:"Local",fabric:"Metal",rating:"4.0⭐",info:"Useful item"},
+{id:19,name:"Travel Pouch",price:800,img:"https://images.unsplash.com/photo-1593032465171-8a3c4f3c89c9",brand:"Skybags",fabric:"Polyester",rating:"4.4⭐",info:"Organize items"},
+{id:20,name:"Smart Watch",price:3500,img:"https://images.unsplash.com/photo-1518546305927-5a555bb7020d",brand:"Boat",fabric:"Digital",rating:"4.6⭐",info:"Fitness tracking"}
+];
+
+/* बाकी code SAME */
+function renderProducts(){
+let html="";
+blazers.forEach(p=>{
+html+=`
+<div class="card">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+
+<div class="info">Brand: ${p.brand}</div>
+<div class="info">Fabric: ${p.fabric}</div>
+<div class="info">Rating: ${p.rating}</div>
+<div class="info">${p.info}</div>
+
+<button onclick="add(${p.id})">Add to Cart</button>
+</div>
+`;
+});
+document.getElementById("products").innerHTML=html;
+}
+
+function add(id){
+
+const userId = localStorage.getItem("userId");
+
+if(!userId){
+  alert("Login first");
+  return;
+}
+
+const item = blazers.find(p=>p.id===id);
+
+fetch("http://localhost:3000/api/cart/add",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+userId,
+product:{
+name:item.name,
+price:item.price
+}
+})
+})
+.then(res=>res.json())
+.then(data=>{
+alert("Added to cart ✅");
+loadCount();
+})
+.catch(err=>{
+console.log(err);
+alert("Error ❌");
+});
+}
+
+function loadCount(){
+fetch(`http://localhost:3000/api/cart/${userId}`)
+.then(res=>res.json())
+.then(data=>{
+let total=0;
+(data.products||[]).forEach(p=>total+=p.qty);
+document.getElementById("count").innerText="Cart: "+total;
+});
+}
+
+function goCart(){
+window.location.href="cart.html";
+}
+
+renderProducts();
+loadCount();
+
+</script>
+
+</body>
+</html>

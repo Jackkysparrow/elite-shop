@@ -1,0 +1,207 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blazers</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:linear-gradient(to right,#141e30,#243b55);
+  color:white;
+}
+
+h1{
+  text-align:center;
+  padding:20px;
+  color:#ffd700;
+}
+
+#count{
+  text-align:center;
+}
+
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  width:250px;
+  background:rgba(255,255,255,0.08);
+  border-radius:15px;
+  padding:15px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 20px gold;
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.info{
+  font-size:13px;
+  color:#ccc;
+  text-align:left;
+  margin-top:3px;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:gold;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ffcc00;
+}
+
+.cart-btn{
+  display:block;
+  margin:20px auto;
+  width:200px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Blazers</h1>
+<h3 id="count">Cart: 0</h3>
+
+<div class="container" id="products"></div>
+
+<button class="cart-btn" onclick="goCart()">Go to Cart</button>
+
+<script>
+
+/* 🔥 LOGIN CHECK */
+const userId = localStorage.getItem("userId");
+
+if(!userId){
+  alert("Please login first");
+  window.location.href="login.html";
+}
+
+/* 🔥 PRODUCTS (JEANS REPLACED) */
+const jeans = [
+{id:1,name:"Blue Slim Jeans",price:2000,img:"https://images.unsplash.com/photo-1582552938357-32b906df40cb",brand:"Levis",fabric:"Denim",rating:"4.5⭐",info:"Slim fit stylish jeans"},
+{id:2,name:"Black Jeans",price:1800,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246",brand:"Wrangler",fabric:"Denim",rating:"4.3⭐",info:"Classic black jeans"},
+{id:3,name:"Grey Jeans",price:1900,img:"https://images.unsplash.com/photo-1519741497674-611481863552",brand:"Lee",fabric:"Denim",rating:"4.4⭐",info:"Modern grey look"},
+{id:4,name:"Ripped Jeans",price:2200,img:"https://images.unsplash.com/photo-1523381210434-271e8be1f52b",brand:"H&M",fabric:"Denim",rating:"4.6⭐",info:"Trendy ripped style"},
+{id:5,name:"White Jeans",price:2100,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",brand:"Zara",fabric:"Cotton",rating:"4.2⭐",info:"Stylish white jeans"},
+
+{id:6,name:"Dark Blue Jeans",price:2000,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",brand:"Levis",fabric:"Denim",rating:"4.1⭐",info:"Comfortable daily wear"},
+{id:7,name:"Regular Fit Jeans",price:1700,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",brand:"Peter England",fabric:"Denim",rating:"4.3⭐",info:"Classic fit"},
+{id:8,name:"Skinny Jeans",price:2100,img:"https://images.unsplash.com/photo-1516822003754-cca485356ecb",brand:"Van Heusen",fabric:"Stretch Denim",rating:"4.5⭐",info:"Perfect skinny fit"},
+{id:9,name:"Straight Fit Jeans",price:1900,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",brand:"Lee",fabric:"Denim",rating:"4.7⭐",info:"Premium straight fit"},
+{id:10,name:"Casual Jeans",price:1600,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",brand:"H&M",fabric:"Denim",rating:"4.0⭐",info:"Daily wear jeans"},
+
+{id:11,name:"Slim Fit Jeans",price:2200,img:"https://images.unsplash.com/photo-1582552938357-32b906df40cb",brand:"Zara",fabric:"Stretch Denim",rating:"4.6⭐",info:"Modern slim fit"},
+{id:12,name:"Classic Jeans",price:1800,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246",brand:"Wrangler",fabric:"Denim",rating:"4.3⭐",info:"Timeless design"},
+{id:13,name:"Designer Jeans",price:3000,img:"https://images.unsplash.com/photo-1519741497674-611481863552",brand:"Gucci",fabric:"Premium Denim",rating:"4.8⭐",info:"Luxury wear"},
+{id:14,name:"Winter Jeans",price:2500,img:"https://images.unsplash.com/photo-1523381210434-271e8be1f52b",brand:"Levis",fabric:"Thick Denim",rating:"4.6⭐",info:"Warm & durable"},
+{id:15,name:"Summer Jeans",price:1700,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",brand:"Zudio",fabric:"Light Denim",rating:"4.1⭐",info:"Lightweight jeans"},
+
+{id:16,name:"Denim Cargo Jeans",price:2300,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",brand:"Roadster",fabric:"Denim",rating:"4.4⭐",info:"Utility style"},
+{id:17,name:"Checked Jeans",price:1900,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",brand:"H&M",fabric:"Denim",rating:"4.2⭐",info:"Stylish pattern"},
+{id:18,name:"Premium Jeans",price:3500,img:"https://images.unsplash.com/photo-1516822003754-cca485356ecb",brand:"Armani",fabric:"Premium Denim",rating:"4.9⭐",info:"High-end fashion"},
+{id:19,name:"Office Casual Jeans",price:2000,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",brand:"Van Heusen",fabric:"Denim",rating:"4.4⭐",info:"Office casual"},
+{id:20,name:"Luxury Jeans",price:4000,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",brand:"Gucci",fabric:"Premium Denim",rating:"5⭐",info:"Top luxury"}
+];
+
+/* 🔥 RENDER */
+function renderProducts(){
+let html="";
+blazers.forEach(p=>{
+html+=`
+<div class="card">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+
+<div class="info">Brand: ${p.brand}</div>
+<div class="info">Fabric: ${p.fabric}</div>
+<div class="info">Rating: ${p.rating}</div>
+<div class="info">${p.info}</div>
+
+<button onclick="add(${p.id})">Add to Cart</button>
+</div>
+`;
+});
+document.getElementById("products").innerHTML=html;
+}
+
+/* 🔥 बाकी code SAME */
+function add(id){
+
+const userId = localStorage.getItem("userId");
+
+if(!userId){
+  alert("Login first");
+  return;
+}
+
+const item = blazers.find(p=>p.id===id);
+
+console.log("Sending:", userId, item);
+
+fetch("http://localhost:3000/api/cart/add",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+userId,
+product:{
+name:item.name,
+price:item.price
+}
+})
+})
+.then(res=>res.json())
+.then(data=>{
+alert("Added to cart ✅");
+loadCount();
+})
+.catch(err=>{
+console.log(err);
+alert("Error ❌");
+});
+}
+
+function loadCount(){
+fetch(`http://localhost:3000/api/cart/${userId}`)
+.then(res=>res.json())
+.then(data=>{
+let total=0;
+(data.products||[]).forEach(p=>total+=p.qty);
+document.getElementById("count").innerText="Cart: "+total;
+});
+}
+
+function goCart(){
+window.location.href="cart.html";
+}
+
+renderProducts();
+loadCount();
+
+</script>
+
+</body>
+</html>

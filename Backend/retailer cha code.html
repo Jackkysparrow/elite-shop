@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Product - Elite Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  font-family:Poppins, sans-serif;
+  margin:0;
+  background: linear-gradient(135deg, #0f1c3f, #1a2a5c); /* navy blue gradient */
+  color:white;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-bottom:40px;
+}
+
+/* Header */
+header{
+  width:100%;
+  background: rgba(10,10,30,0.85);
+  padding:18px;
+  text-align:center;
+  font-size:24px;
+  color:#ffd700;
+  box-shadow:0 5px 15px rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+}
+
+/* Container */
+.container{
+  max-width:950px;
+  width:90%;
+  margin-top:40px;
+  background: rgba(255,255,255,0.05);
+  padding:35px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  transition:0.4s;
+  color:white;
+}
+.container:hover{
+  transform: translateY(-5px);
+  box-shadow:0 15px 60px rgba(255, 215, 0,0.3);
+}
+
+/* Heading */
+h2{
+  color:#ffd700;
+  text-align:center;
+  margin-bottom:25px;
+  text-shadow: 0 0 8px #ffd700;
+}
+
+/* Form Grid */
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+/* Inputs & Textarea */
+input, textarea{
+  padding:12px 15px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  width:100%;
+  background: rgba(255,255,255,0.1);
+  color:white; /* typed text white */
+  font-size:14px;
+  transition:0.3s;
+}
+input::placeholder, textarea::placeholder{
+  color: #ddd;
+}
+input:focus, textarea:focus{
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 0 10px #ffd700;
+  outline:none;
+}
+
+/* Select box */
+select {
+  padding:12px 15px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  width:100%;
+  background: rgba(255,255,255,0.1);
+  color:black; /* typed/selected text black */
+  font-size:14px;
+  transition:0.3s;
+}
+select option {
+  color:black; /* dropdown options black */
+}
+select:focus{
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 0 10px #ffd700;
+  outline:none;
+}
+
+/* Textarea full width */
+textarea{
+  grid-column:span 2;
+  height:120px;
+  resize:none;
+}
+
+/* Button */
+button{
+  grid-column:span 2;
+  padding:14px;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+  border-radius:15px;
+  font-size:16px;
+  background: linear-gradient(45deg, #ffd700, #ffae00);
+  color:#111;
+  transition:0.4s;
+}
+button:hover{
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #ffd700;
+}
+
+/* Message */
+#msg{
+  margin-top:20px;
+  text-align:center;
+  font-weight:bold;
+  color:white;
+}
+
+/* Responsive */
+@media(max-width:700px){
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+  textarea, button{
+    grid-column:span 1;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  Elite Shop Retailer Panel
+</header>
+
+<div class="container">
+  <h2>Add New Product</h2>
+
+  <div class="form-grid">
+    <input id="title" placeholder="Product Title">
+    <select id="category">
+      <option value="">Select Category</option>
+      <option>Fashion</option>
+      <option>Electronics</option>
+      <option>Books</option>
+      <option>Accessories</option>
+    </select>
+    <input id="brand" placeholder="Brand Name">
+    <input id="price" placeholder="Price">
+    <input id="stock" placeholder="Stock Quantity">
+    <input id="discount" placeholder="Discount %">
+    <input id="image" placeholder="Product Image URL">
+    <input id="sku" placeholder="Product SKU Code">
+    <textarea id="description" placeholder="Product Description"></textarea>
+    <button onclick="addProduct()">Submit Product For Approval</button>
+  </div>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+async function addProduct(){
+  let product={
+    title:document.getElementById("title").value,
+    category:document.getElementById("category").value,
+    brand:document.getElementById("brand").value,
+    price:document.getElementById("price").value,
+    stock:document.getElementById("stock").value,
+    discount:document.getElementById("discount").value,
+    image:document.getElementById("image").value,
+    sku:document.getElementById("sku").value,
+    description:document.getElementById("description").value
+  }
+
+  if(!product.title || !product.price || !product.sku){
+    document.getElementById("msg").innerText="Please fill required fields";
+    document.getElementById("msg").style.color="red";
+    return;
+  }
+
+  try{
+    const res = await fetch("http://127.0.0.1:3000/add-product", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(product)
+    });
+
+    const data = await res.json();
+
+    document.getElementById("msg").innerText=data.message;
+    document.getElementById("msg").style.color="lightgreen";
+
+  }catch(error){
+    console.log(error);
+    document.getElementById("msg").innerText="server error!";
+    document.getElementById("msg").style.color="red";
+  }
+}
+</script>
+
+</body>
+</html>

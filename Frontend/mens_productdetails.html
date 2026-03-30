@@ -1,0 +1,6 @@
+<script>
+const params = new URLSearchParams(window.location.search);
+const subcategory = params.get("subcategory");
+const id = parseInt(params.get("id"));
+const p = products['mens'][subcategory].find(item => item.id === id);
+</script>

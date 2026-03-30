@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Product Requests</title>
+<style>
+body{font-family:Poppins; background:#111; color:white;}
+.card{background:#222; padding:20px; margin:20px; border-radius:10px;}
+img{width:150px;}
+button{padding:8px 15px; margin:5px; cursor:pointer;}
+</style>
+</head>
+<body>
+
+<h2 style="text-align:center">Pending Product Requests</h2>
+<div id="products"></div>
+
+<script>
+async function loadProducts(){
+  const res = await fetch("http://127.0.0.1:3000/pending_products");
+  const data = await res.json();
+  let html = "";
+  data.forEach(p=>{
+    html += `
+      <div class="card">
+        <h3>${p.title}</h3>
+        <img src="${p.image}">
+        <p><b>Brand:</b> ${p.brand}</p>
+        <p><b>Category:</b> ${p.category}</p>
+        <p><b>Price:</b> ₹${p.price}</p>
+        <p>${p.description}</p>
+        <button onclick="approve('${p.sku}')">Accept</button>
+        <button onclick="reject('${p.sku}')">Reject</button>
+      </div>
+    `;
+  });
+  document.getElementById("products").innerHTML = html;
+}
+
+async function approve(sku){
+  await fetch("http://127.0.0.1:3000/approve_product",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({sku})
+  });
+  loadProducts();
+}
+
+async function reject(sku){
+  await fetch("http://127.0.0.1:3000/reject_product",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({sku})
+  });
+  loadProducts();
+}
+
+loadProducts();
+</script>
+
+</body>
+</html>

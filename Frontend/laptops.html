@@ -1,0 +1,207 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blazers</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:linear-gradient(to right,#141e30,#243b55);
+  color:white;
+}
+
+h1{
+  text-align:center;
+  padding:20px;
+  color:#ffd700;
+}
+
+#count{
+  text-align:center;
+}
+
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  width:250px;
+  background:rgba(255,255,255,0.08);
+  border-radius:15px;
+  padding:15px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 20px gold;
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.info{
+  font-size:13px;
+  color:#ccc;
+  text-align:left;
+  margin-top:3px;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:gold;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ffcc00;
+}
+
+.cart-btn{
+  display:block;
+  margin:20px auto;
+  width:200px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Blazers</h1>
+<h3 id="count">Cart: 0</h3>
+
+<div class="container" id="products"></div>
+
+<button class="cart-btn" onclick="goCart()">Go to Cart</button>
+
+<script>
+
+/* 🔥 LOGIN CHECK */
+const userId = localStorage.getItem("userId");
+
+if(!userId){
+  alert("Please login first");
+  window.location.href="login.html";
+}
+
+/* 🔥 PRODUCTS (REPLACED WITH LAPTOPS) */
+const laptop = [
+{id:1,name:"MacBook Air M2",price:95000,img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8",brand:"Apple",fabric:"Aluminium",rating:"4.8⭐",info:"Lightweight & powerful"},
+{id:2,name:"Dell XPS 13",price:90000,img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853",brand:"Dell",fabric:"Metal",rating:"4.7⭐",info:"Premium ultrabook"},
+{id:3,name:"HP Pavilion",price:65000,img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c",brand:"HP",fabric:"Plastic",rating:"4.4⭐",info:"Best for students"},
+{id:4,name:"Lenovo Legion 5",price:105000,img:"https://images.unsplash.com/photo-1603302576837-37561b2e2302",brand:"Lenovo",fabric:"Metal",rating:"4.7⭐",info:"Gaming beast"},
+{id:5,name:"Asus ROG Strix",price:120000,img:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7",brand:"Asus",fabric:"Metal",rating:"4.8⭐",info:"High performance gaming"},
+
+{id:6,name:"Acer Aspire 7",price:70000,img:"https://images.unsplash.com/photo-1518779578993-ec3579fee39f",brand:"Acer",fabric:"Plastic",rating:"4.3⭐",info:"Budget gaming"},
+{id:7,name:"MacBook Pro M3",price:140000,img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8",brand:"Apple",fabric:"Aluminium",rating:"4.9⭐",info:"Professional use"},
+{id:8,name:"Dell Inspiron",price:55000,img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853",brand:"Dell",fabric:"Plastic",rating:"4.2⭐",info:"Daily usage"},
+{id:9,name:"HP Omen",price:115000,img:"https://images.unsplash.com/photo-1603302576837-37561b2e2302",brand:"HP",fabric:"Metal",rating:"4.6⭐",info:"Gaming laptop"},
+{id:10,name:"Lenovo IdeaPad",price:60000,img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c",brand:"Lenovo",fabric:"Plastic",rating:"4.3⭐",info:"Affordable & reliable"},
+
+{id:11,name:"Asus VivoBook",price:58000,img:"https://images.unsplash.com/photo-1518779578993-ec3579fee39f",brand:"Asus",fabric:"Plastic",rating:"4.2⭐",info:"Slim design"},
+{id:12,name:"Acer Nitro 5",price:80000,img:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7",brand:"Acer",fabric:"Metal",rating:"4.5⭐",info:"Gaming performance"},
+{id:13,name:"MacBook Air M1",price:85000,img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8",brand:"Apple",fabric:"Aluminium",rating:"4.7⭐",info:"Best battery life"},
+{id:14,name:"Dell G15",price:95000,img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853",brand:"Dell",fabric:"Metal",rating:"4.6⭐",info:"Gaming ready"},
+{id:15,name:"HP 14s",price:50000,img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c",brand:"HP",fabric:"Plastic",rating:"4.1⭐",info:"Budget laptop"},
+
+{id:16,name:"Lenovo Yoga",price:100000,img:"https://images.unsplash.com/photo-1518779578993-ec3579fee39f",brand:"Lenovo",fabric:"Metal",rating:"4.6⭐",info:"2-in-1 laptop"},
+{id:17,name:"Asus ZenBook",price:95000,img:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7",brand:"Asus",fabric:"Metal",rating:"4.7⭐",info:"Premium ultrabook"},
+{id:18,name:"Acer Swift 3",price:75000,img:"https://images.unsplash.com/photo-1518779578993-ec3579fee39f",brand:"Acer",fabric:"Metal",rating:"4.4⭐",info:"Lightweight"},
+{id:19,name:"HP Envy",price:110000,img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c",brand:"HP",fabric:"Metal",rating:"4.6⭐",info:"Premium design"},
+{id:20,name:"Dell Alienware",price:180000,img:"https://images.unsplash.com/photo-1603302576837-37561b2e2302",brand:"Dell",fabric:"Metal",rating:"5⭐",info:"Ultimate gaming"}
+];
+
+/* 🔥 RENDER */
+function renderProducts(){
+let html="";
+blazers.forEach(p=>{
+html+=`
+<div class="card">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+
+<div class="info">Brand: ${p.brand}</div>
+<div class="info">Fabric: ${p.fabric}</div>
+<div class="info">Rating: ${p.rating}</div>
+<div class="info">${p.info}</div>
+
+<button onclick="add(${p.id})">Add to Cart</button>
+</div>
+`;
+});
+document.getElementById("products").innerHTML=html;
+}
+
+/* 🔥 बाकी code SAME */
+function add(id){
+
+const userId = localStorage.getItem("userId");
+
+if(!userId){
+  alert("Login first");
+  return;
+}
+
+const item = blazers.find(p=>p.id===id);
+
+console.log("Sending:", userId, item);
+
+fetch("http://localhost:3000/api/cart/add",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+userId,
+product:{
+name:item.name,
+price:item.price
+}
+})
+})
+.then(res=>res.json())
+.then(data=>{
+alert("Added to cart ✅");
+loadCount();
+})
+.catch(err=>{
+console.log(err);
+alert("Error ❌");
+});
+}
+
+function loadCount(){
+fetch(`http://localhost:3000/api/cart/${userId}`)
+.then(res=>res.json())
+.then(data=>{
+let total=0;
+(data.products||[]).forEach(p=>total+=p.qty);
+document.getElementById("count").innerText="Cart: "+total;
+});
+}
+
+function goCart(){
+window.location.href="cart.html";
+}
+
+renderProducts();
+loadCount();
+
+</script>
+
+</body>
+</html>

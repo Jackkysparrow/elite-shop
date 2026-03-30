@@ -1,0 +1,25 @@
+<!-- subcategory.html -->
+<h1 id="pageTitle">Subcategory</h1>
+<div id="typeList"></div>
+
+<script src="js/products.js"></script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const category = params.get("category");
+const subcategory = params.get("subcategory");
+
+document.getElementById("pageTitle").innerText = subcategory.toUpperCase();
+
+const typeList = document.getElementById("typeList");
+const items = products[category][subcategory];
+
+items.forEach(p=>{
+    const div = document.createElement("div");
+    div.innerHTML = `
+        <h3>${p.name}</h3>
+        <p>Price: ₹${p.price}</p>
+        <a href="productDetail.html?category=${category}&subcategory=${subcategory}&id=${p.id}">View Details</a>
+    `;
+    typeList.appendChild(div);
+});
+</script>

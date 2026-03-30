@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cart - Elite Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif;background:linear-gradient(to right,#0f2027,#203a43,#2c5364);color:white;}
+header{background:rgba(0,0,0,0.5);padding:20px;text-align:center;font-size:32px;color:#ffd700;text-shadow:0 0 10px #ffd700;}
+.cart-container{max-width:1200px;margin:30px auto;padding:20px;background:rgba(255,255,255,0.05);border-radius:15px;}
+.cart-item{display:flex;align-items:center;justify-content:space-between;padding:15px;border-bottom:1px solid #555;}
+.cart-item img{width:80px;height:80px;object-fit:cover;border-radius:10px;}
+.cart-item-details{flex:1;margin-left:15px;}
+.cart-item-details h3{margin:0;color:#ffd700;}
+.cart-item-details p{margin:3px 0;font-size:14px;}
+.qty-controls{display:flex;align-items:center;gap:10px;margin-top:5px;}
+.qty-controls button{padding:5px 10px;border:none;border-radius:5px;cursor:pointer;background:#92fe9d;font-weight:bold;color:#111;}
+.buy-btn{padding:8px 15px;border:none;border-radius:10px;background:#ffae00;color:#111;font-weight:bold;cursor:pointer;}
+.total{text-align:right;font-size:20px;margin-top:20px;color:#ffd700;}
+.back{display:block;text-align:center;margin:20px;color:#ffd700;font-weight:bold;text-decoration:none;font-size:18px;}
+</style>
+</head>
+<body>
+
+<header>Your Cart</header>
+
+<div class="cart-container" id="cartContainer"></div>
+
+<div class="total" id="totalPrice"></div>
+
+<a href="index.html" class="back">← Continue Shopping</a>
+
+<script>
+// CART DATA
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// RENDER CART ITEMS
+function renderCart(){
+  const container = document.getElementById("cartContainer");
+  container.innerHTML = "";
+  let total = 0;
+  cart.forEach((item,index)=>{
+    total += item.price * item.qty;
+    const div = document.createElement("div");
+    div.className="cart-item";
+    div.innerHTML = `
+      <img src="${item.img}" alt="${item.name}">
+      <div class="cart-item-details">
+        <h3>${item.name}</h3>
+        <p>Brand: ${item.brand}</p>
+        <p>Price: ₹${item.price}</p>
+        <div class="qty-controls">
+          <button onclick="decreaseQty(${index})">-</button>
+          <span>${item.qty}</span>
+          <button onclick="increaseQty(${index})">+</button>
+        </div>
+      </div>
+      <div>
+        <button class="buy-btn" onclick="buyItem(${index})">Buy Now</button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+  document.getElementById("totalPrice").innerText = "Total: ₹"+total;
+}
+
+// QUANTITY HANDLERS
+function increaseQty(i){ cart[i].qty++; saveCart(); renderCart(); }
+function decreaseQty(i){ if(cart[i].qty>1){ cart[i].qty--; saveCart(); renderCart(); }}
+
+// BUY NOW HANDLER
+function buyItem(i){
+  const item = cart[i];
+  const amount = item.price * item.qty;
+  // Here you can redirect to checkout page
+  alert(`Proceed to buy ${item.name} (Qty: ${item.qty}) for ₹${amount}`);
+  // Example: window.location.href = "checkout.html";
+}
+
+// SAVE CART
+function saveCart(){ localStorage.setItem("cart",JSON.stringify(cart)); }
+
+renderCart();
+</script>
+
+</body>
+</html>

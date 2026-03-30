@@ -1,0 +1,205 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Electronics & Accessories</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:linear-gradient(to right,#141e30,#243b55);
+  color:white;
+}
+
+h1{
+  text-align:center;
+  padding:20px;
+  color:#ffd700;
+}
+
+#count{
+  text-align:center;
+}
+
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  width:250px;
+  background:rgba(255,255,255,0.08);
+  border-radius:15px;
+  padding:15px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 20px gold;
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.info{
+  font-size:13px;
+  color:#ccc;
+  text-align:left;
+  margin-top:3px;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:gold;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ffcc00;
+}
+
+.cart-btn{
+  display:block;
+  margin:20px auto;
+  width:200px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Electronics & Accessories</h1>
+<h3 id="count">Cart: 0</h3>
+
+<div class="container" id="products"></div>
+
+<button class="cart-btn" onclick="goCart()">Go to Cart</button>
+
+<script>
+
+/* 🔥 LOGIN CHECK */
+const userId = localStorage.getItem("userId");
+
+if(!userId){
+  alert("Please login first");
+  window.location.href="login.html";
+}
+
+/* 🔥 PRODUCTS (REPLACED WITH ELECTRONICS/ACCESSORIES) */
+const blazers = [
+{id:1,name:"Wireless Headphones",price:2500,img:"https://images.unsplash.com/photo-1512499617640-c2f999fe2f64",brand:"Sony",fabric:"Plastic",rating:"4.6⭐",info:"Noise cancelling"},
+{id:2,name:"Smart Watch",price:4500,img:"https://images.unsplash.com/photo-1587574293340-0f16a1d79b99",brand:"Apple",fabric:"Metal",rating:"4.8⭐",info:"Tracks fitness & notifications"},
+{id:3,name:"Bluetooth Speaker",price:1800,img:"https://images.unsplash.com/photo-1593784991906-9b3a4a1a6e8b",brand:"JBL",fabric:"Plastic",rating:"4.5⭐",info:"Portable & powerful"},
+{id:4,name:"Gaming Mouse",price:1200,img:"https://images.unsplash.com/photo-1593642532400-2682810df593",brand:"Logitech",fabric:"Plastic",rating:"4.7⭐",info:"High precision"},
+{id:5,name:"Mechanical Keyboard",price:3500,img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3",brand:"Razer",fabric:"Plastic",rating:"4.6⭐",info:"RGB backlit"},
+
+{id:6,name:"External Hard Drive 1TB",price:3200,img:"https://images.unsplash.com/photo-1585238342020-1e99baf11bbf",brand:"Seagate",fabric:"Plastic",rating:"4.4⭐",info:"Portable storage"},
+{id:7,name:"USB-C Hub",price:1500,img:"https://images.unsplash.com/photo-1585079542860-d79292a6b929",brand:"Anker",fabric:"Aluminium",rating:"4.5⭐",info:"Multiport connectivity"},
+{id:8,name:"Laptop Stand",price:1200,img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3",brand:"AmazonBasics",fabric:"Aluminium",rating:"4.4⭐",info:"Ergonomic design"},
+{id:9,name:"Wireless Charger",price:900,img:"https://images.unsplash.com/photo-1587574293340-0f16a1d79b99",brand:"Samsung",fabric:"Plastic",rating:"4.3⭐",info:"Fast charging"},
+{id:10,name:"Action Camera",price:9000,img:"https://images.unsplash.com/photo-1585238342020-1e99baf11bbf",brand:"GoPro",fabric:"Plastic",rating:"4.8⭐",info:"Waterproof & durable"},
+
+{id:11,name:"Smartphone Stand",price:800,img:"https://images.unsplash.com/photo-1585079542860-d79292a6b929",brand:"Generic",fabric:"Plastic",rating:"4.2⭐",info:"Desk accessory"},
+{id:12,name:"VR Headset",price:18000,img:"https://images.unsplash.com/photo-1593784991906-9b3a4a1a6e8b",brand:"Oculus",fabric:"Plastic",rating:"4.7⭐",info:"Immersive experience"},
+{id:13,name:"Portable Projector",price:22000,img:"https://images.unsplash.com/photo-1593642532400-2682810df593",brand:"Anker",fabric:"Plastic",rating:"4.5⭐",info:"HD projection"},
+{id:14,name:"Wireless Earbuds",price:3500,img:"https://images.unsplash.com/photo-1512499617640-c2f999fe2f64",brand:"Apple",fabric:"Plastic",rating:"4.6⭐",info:"Compact & sleek"},
+{id:15,name:"Smart LED Bulb",price:800,img:"https://images.unsplash.com/photo-1585238342020-1e99baf11bbf",brand:"Philips",fabric:"Plastic",rating:"4.3⭐",info:"Wi-Fi controlled"},
+
+{id:16,name:"Gaming Headset",price:3000,img:"https://images.unsplash.com/photo-1593642532400-2682810df593",brand:"HyperX",fabric:"Plastic",rating:"4.5⭐",info:"Surround sound"},
+{id:17,name:"Portable SSD 500GB",price:6500,img:"https://images.unsplash.com/photo-1587574293340-0f16a1d79b99",brand:"Samsung",fabric:"Metal",rating:"4.7⭐",info:"Fast transfer speed"},
+{id:18,name:"HD Webcam",price:1800,img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3",brand:"Logitech",fabric:"Plastic",rating:"4.4⭐",info:"1080p video"},
+{id:19,name:"Tablet Stand",price:1200,img:"https://images.unsplash.com/photo-1585079542860-d79292a6b929",brand:"Generic",fabric:"Plastic",rating:"4.2⭐",info:"Adjustable angles"},
+{id:20,name:"Power Bank 20000mAh",price:2500,img:"https://images.unsplash.com/photo-1593784991906-9b3a4a1a6e8b",brand:"Mi",fabric:"Plastic",rating:"4.6⭐",info:"High capacity"}
+];
+
+/* 🔥 RENDER */
+function renderProducts(){
+let html="";
+blazers.forEach(p=>{
+html+=`
+<div class="card">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+
+<div class="info">Brand: ${p.brand}</div>
+<div class="info">Material: ${p.fabric}</div>
+<div class="info">Rating: ${p.rating}</div>
+<div class="info">${p.info}</div>
+
+<button onclick="add(${p.id})">Add to Cart</button>
+</div>
+`;
+});
+document.getElementById("products").innerHTML=html;
+}
+
+/* 🔥 बाकी code SAME */
+function add(id){
+const userId = localStorage.getItem("userId");
+if(!userId){
+  alert("Login first");
+  return;
+}
+
+const item = blazers.find(p=>p.id===id);
+
+console.log("Sending:", userId, item);
+
+fetch("http://localhost:3000/api/cart/add",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+userId,
+product:{
+name:item.name,
+price:item.price
+}
+})
+})
+.then(res=>res.json())
+.then(data=>{
+alert("Added to cart ✅");
+loadCount();
+})
+.catch(err=>{
+console.log(err);
+alert("Error ❌");
+});
+}
+
+function loadCount(){
+fetch(`http://localhost:3000/api/cart/${userId}`)
+.then(res=>res.json())
+.then(data=>{
+let total=0;
+(data.products||[]).forEach(p=>total+=p.qty);
+document.getElementById("count").innerText="Cart: "+total;
+});
+}
+
+function goCart(){
+window.location.href="cart.html";
+}
+
+renderProducts();
+loadCount();
+
+</script>
+
+</body>
+</html>

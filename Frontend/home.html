@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(to right,#0f2027,#203a43,#2c5364);
+color:white;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 25px;
+background:rgba(0,0,0,0.5);
+backdrop-filter:blur(10px);
+box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#ffd700;
+}
+
+.search-box input{
+padding:10px 15px;
+border:none;
+border-radius:20px;
+outline:none;
+width:220px;
+}
+
+.nav-links span{
+margin-left:10px;
+padding:8px 15px;
+border-radius:20px;
+font-size:14px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+.nav-links span:nth-child(1){background:#ffd700;color:#111;}
+.nav-links span:nth-child(2){background:#87cefa;color:#111;}
+
+.nav-links span:hover{
+transform:scale(1.1);
+}
+
+/* FILTER BAR */
+.filter-bar{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+justify-content:center;
+padding:10px;
+}
+
+.filter-bar select,
+.filter-bar input{
+padding:8px;
+border:none;
+border-radius:10px;
+}
+
+.filter-bar button{
+padding:8px 15px;
+border:none;
+border-radius:10px;
+background:gold;
+cursor:pointer;
+}
+
+/* 🔍 SEARCH RESULT */
+#searchResults{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+padding:20px;
+}
+
+/* CARDS */
+.productCard{
+width:200px;
+background:rgba(255,255,255,0.1);
+padding:10px;
+border-radius:10px;
+text-align:center;
+}
+
+.productCard img{
+width:100%;
+height:140px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* SECTION */
+.section{
+padding:30px 20px;
+text-align:center;
+}
+
+.section-box{
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+padding:40px;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+margin:15px;
+}
+
+.section h1{
+color:#ffd700;
+margin-bottom:30px;
+}
+
+.container{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.card{
+width:300px;
+border-radius:15px;
+overflow:hidden;
+cursor:pointer;
+position:relative;
+transition:0.4s;
+box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card h3{
+position:absolute;
+bottom:10px;
+left:10px;
+color:white;
+text-shadow:0 0 10px black;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px #ffd700;
+}
+
+/* FOOTER */
+.footer{
+text-align:center;
+padding:15px;
+background:rgba(0,0,0,0.5);
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">Elite Shop</div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search products...">
+  </div>
+
+  <div class="nav-links">
+    <span onclick="goToCart()">Cart </span>
+    <span onclick="logout()">Logout</span>
+  </div>
+</div>
+
+<!-- 🔥 FILTER BAR (ADD ONLY) -->
+<div class="filter-bar">
+<select id="filterGender">
+<option value="">Gender</option>
+<option value="men">Men</option>
+<option value="women">Women</option>
+</select>
+
+<select id="filterColor">
+<option value="">Color</option>
+<option value="red">Red</option>
+<option value="black">Black</option>
+<option value="blue">Blue</option>
+<option value="white">White</option>
+</select>
+
+<select id="filterDiscount">
+<option value="">Discount</option>
+<option value="10">10%+</option>
+<option value="20">20%+</option>
+</select>
+
+<input type="number" id="minPrice" placeholder="Min ₹">
+<input type="number" id="maxPrice" placeholder="Max ₹">
+
+<button onclick="applyFilters()">Filter</button>
+</div>
+
+<!-- SEARCH RESULTS -->
+<div id="searchResults"></div>
+
+<!-- ORIGINAL SECTIONS (UNCHANGED) -->
+<div class="section">
+  <div class="section-box">
+    <h1>Fashion</h1>
+
+    <div class="container">
+      <div class="card" onclick="location.href='mens.html'">
+        <img src="C:\Users\ADMIN\Desktop\Eliteshop\Frontend\img\mfashion.jpg">
+        <h3>Men's Clothing</h3>
+      </div>
+
+      <div class="card" onclick="location.href='women.html'">
+        <img src="C:\Users\ADMIN\Desktop\Eliteshop\Frontend\img\wfashion.jpg">
+        <h3>Women's Clothing</h3>
+      </div>
+
+      <div class="card" onclick="location.href='accessories.html'">
+        <img src="C:\Users\ADMIN\Desktop\Eliteshop\Frontend\img\faccessories.jpg">
+        <h3>Accessories</h3>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-box">
+    <h1>Electronics</h1>
+
+    <div class="container">
+      <div class="card" onclick="location.href='mobiles.html'">
+        <img src="C:\Users\ADMIN\Desktop\Eliteshop\Frontend\img\mobile.jpg">
+        <h3>Mobile</h3>
+      </div>
+
+      <div class="card" onclick="location.href='laptops.html'">
+        <img src="C:\Users\ADMIN\Desktop\Eliteshop\Frontend\img\laptop.jpg">
+        <h3>Laptop</h3>
+      </div>
+
+      <div class="card" onclick="location.href='eaccessories.html'">
+        <img src="C:\Users\ADMIN\Desktop\Eliteshop\Frontend\img\eaccessories.jpg">
+        <h3>E-Accessories</h3>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">© 2026 Elite Shop</div>
+
+<script>
+
+function goToCart(){
+  window.location.href="cart.html";
+}
+
+function logout(){
+  localStorage.removeItem("loggedIn");
+  localStorage.removeItem("userId");
+  alert("Logged out!");
+  window.location.href="index.html";
+}
+
+const allProducts = [
+
+/* MEN */
+{name:"White Formal Shirt",price:1500,img:"https://images.unsplash.com/photo-1603252109303-2751441dd157",page:"mens.html",gender:"men",color:"white",discount:10},
+{name:"Black Shirt",price:1400,img:"https://images.unsplash.com/photo-1596755389378-c31d21fd1273",page:"mens.html",gender:"men",color:"black",discount:10},
+{name:"Blue Denim Shirt",price:1800,img:"https://images.unsplash.com/photo-1589310243389-96a5483213a8",page:"mens.html",gender:"men",color:"blue",discount:20},
+{name:"Green Casual Shirt",price:1200,img:"https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQcfdqlIkfj0A_vAKRARORiB836E1-U_Vjpt71p48F1Tjdjecl5172VO_V7QFGnbGZBpAblccOqBCYwvGmUdEDBVnjkzeyXSi7o4NessqNsV0-EbHq9d_n7",page:"mens.html",gender:"men",color:"blue",discount:10},
+{name:"Grey Shirt",price:1400,img:"https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR5gtSIAPllt0YjZezjcWbLEG0Jzhzf4MKHsgQpRs6BFDYCrEx1NcthoOyEvDE8HRjNuYRLGR2uH7CIClVi7_vnFENDNSpYjdLoW0oas9WxvtId7O1Y14J5cA",page:"mens.html",gender:"men",color:"green",discount:10},
+{name:"Navy Blue Shirt",price:1700,img:"https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcR0mITPDJnpPJ0DwUkMuRycjJgF0ZQt2kr9V_JT87Cz1JKZwbq2t5n57GBHfv7mQxv2D9Cef30b4XuB_io1OcYS33ztT9fOm-e1TYKmO1KVllz7MpfTIOqkYA",page:"mens.html",gender:"men",color:"grey",discount:10},
+{name:"Formal Slim Shirt",price:2000,img:"https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT1ynE3VFo1Ev6DQEWeyxdfCWEKaeBLamBG5V5r0mWZOAuDQZ6OyC-DGj02x541b-F8oNcYsWQ3g5Q4WL4YoV6r0xUibvD77GN-LGcIE9qwfJ843ipAC97zBg",page:"mens.html",gender:"men",color:"navy blue",discount:10},
+{name:"Casual Printed Shirt",price:1500,img:"https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcScMNT3jdMDbhUWyofbiJth354ZrP4dq8NgibraYlpZAQ5_mD80hupMi1S7SrfukEDUbugycxNXWYLhP_2_nm1pi6rbgGsrbrxXlzNA2H_ErDlueIbFPC5x",page:"mens.html",gender:"men",color:"blue",discount:10},
+{name:"Black Blazer",price:3500,img:"https://images.unsplash.com/photo-1593032465171-8a3c4f3c89c9",page:"mens.html",gender:"men",color:"black",discount:20},
+{name:"Blue Blazer",price:4000,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",page:"mens.html",gender:"men",color:"blue",discount:20},
+{name:"Black Blazer",price:3500,img:"https://images.unsplash.com/photo-1593032465171-8a3c4f3c89c9",page:"mens.html",gender:"men",color:"blue",discount:20},
+{name:"Blue Blazer",price:4000,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",page:"mens.html",gender:"men",color:"blue",discount:20},
+{name:"Grey Blazer",price:3700,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",page:"mens.html",gender:"men",color:"gray",discount:20},
+{name:"White Blazer",price:4200,img:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d",page:"mens.html",gender:"men",color:"white",discount:20},
+{name:"Red Blazer",price:3900,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",page:"mens.html",gender:"men",color:"red",discount:20},
+{name:"Green Blazer",price:3600,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",page:"mens.html",gender:"men",color:"green",discount:20},
+{name:"Brown Blazer",price:3800,img:"https://images.unsplash.com/photo-1526178613658-3f1622045557",page:"mens.html",gender:"men",color:"brown",discount:20},
+{name:"Navy Blazer",price:4100,img:"https://images.unsplash.com/photo-1516822003754-cca485356ecb",page:"mens.html",gender:"men",color:"navy",discount:20},
+{name:"Formal Blazer",price:4500,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246",page:"mens.html",gender:"men",color:"black",discount:20},
+{name:"Casual Blazer",price:3200,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",page:"mens.html",gender:"men",color:"black",discount:20},
+
+{name:"Slim Fit Blazer",price:4300,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",page:"mens.html",gender:"men",color:"black",discount:20},
+{name:"Classic Blazer",price:3900,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",page:"mens.html",gender:"men",color:"black",discount:20},
+{name:"Party Blazer",price:5000,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",page:"mens.html",gender:"men",color:"black",discount:20},
+{name:"Winter Blazer",price:4700,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",page:"mens.html",gender:"men",color:"black",discount:20},
+{name:"Summer Blazer",price:3000,img:"https://images.unsplash.com/photo-1516822003754-cca485356ecb",page:"mens.html",gender:"men",color:"black",discount:20},
+{name:"Blue Slim Jeans",price:2000,img:"https://images.unsplash.com/photo-1582552938357-32b906df40cb",page:"mens.html",gender:"men",color:"blue",discount:20},
+{name:"Black Jeans",price:1800,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246",page:"mens.html",gender:"men",color:"black",discount:15},
+{name:"Office Casual Jeans",price:2000,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",page:"mens.html",gender:"men",color:"black",discount:20},
+{name:"Luxury Jeans",price:4000,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",page:"mens.html",gender:"men",color:"black",discount:30},
+{name:"Blue Slim Jeans",price:2000,img:"https://images.unsplash.com/photo-1582552938357-32b906df40cb",page:"mens.html",gender:"men",color:"white",discount:10},
+{name:"Black Jeans",price:1800,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246",page:"mens.html",gender:"men",color:"blue",discount:10},
+{name:"Grey Jeans",price:1900,img:"https://images.unsplash.com/photo-1519741497674-611481863552",page:"mens.html",gender:"men",color:"black",discount:10},
+{name:"Ripped Jeans",price:2200,img:"https://images.unsplash.com/photo-1523381210434-271e8be1f52b",page:"mens.html",gender:"men",color:"gray",discount:10},
+{name:"White Jeans",price:2100,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",page:"mens.html",gender:"men",color:"white",discount:10},
+
+{name:"Dark Blue Jeans",price:2000,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",page:"mens.html",gender:"men",color:"dark blue",discount:10},
+{name:"Regular Fit Jeans",price:1700,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",page:"mens.html",gender:"men",color:"white",discount:10},
+{name:"Skinny Jeans",price:2100,img:"https://images.unsplash.com/photo-1516822003754-cca485356ecb",page:"mens.html",gender:"men",color:"white",discount:10},
+{name:"Straight Fit Jeans",price:1900,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",page:"mens.html",gender:"men",color:"white",discount:10},
+{name:"Casual Jeans",price:1600,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",page:"mens.html",gender:"men",color:"white",discount:10},
+
+{name:"Slim Fit Jeans",price:2200,img:"https://images.unsplash.com/photo-1582552938357-32b906df40cb",page:"mens.html",gender:"men",color:"white",discount:10},
+{name:"Classic Jeans",price:1800,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246",page:"mens.html",gender:"men",color:"white",discount:10},
+{name:"Designer Jeans",price:3000,img:"https://images.unsplash.com/photo-1519741497674-611481863552",page:"mens.html",gender:"men",color:"white",discount:10},
+{name:"Winter Jeans",price:2500,img:"https://images.unsplash.com/photo-1523381210434-271e8be1f52b",page:"mens.html",gender:"men",color:"white",discount:10},
+{name:"Summer Jeans",price:1700,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",page:"mens.html",gender:"men",color:"white",discount:10},
+
+{name:"Denim Cargo Jeans",price:2300,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",page:"mens.html",gender:"men",color:"white",discount:10},
+{name:"Checked Jeans",price:1900,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",page:"mens.html",gender:"men",color:"white",discount:10},
+{name:"Premium Jeans",price:3500,img:"https://images.unsplash.com/photo-1516822003754-cca485356ecb",page:"mens.html",gender:"men",color:"white",discount:10},
+{name:"Office Casual Jeans",price:2000,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",page:"mens.html",gender:"men",color:"white",discount:10},
+{name:"Luxury Jeans",price:4000,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",page:"mens.html",gender:"men",color:"white",discount:10},
+/* WOMEN TOPS */
+{name:"Floral Top",price:1200,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",page:"women.html",gender:"women",color:"red",discount:10},
+{name:"Crop Top",price:900,img:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d",page:"women.html",gender:"women",color:"black",discount:10},
+{name:"Casual Top",price:800,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",page:"women.html",gender:"women",color:"white",discount:10},
+{name:"Party Top",price:1500,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",page:"women.html",gender:"women",color:"red",discount:20},
+{name:"Sleeveless Top",price:1100,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",page:"women.html",gender:"women",color:"blue",discount:10},
+
+/* DRESSES */
+{name:"Red Party Dress",price:2500,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",page:"women.html",gender:"women",color:"red",discount:20},
+{name:"Floral Summer Dress",price:1800,img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c",page:"women.html",gender:"women",color:"white",discount:10},
+{name:"Black Evening Gown",price:4000,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",page:"women.html",gender:"women",color:"black",discount:20},
+{name:"Casual Midi Dress",price:1500,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",page:"women.html",gender:"women",color:"blue",discount:10},
+{name:"White Maxi Dress",price:2200,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",page:"women.html",gender:"women",color:"white",discount:15},
+{name:"Red Party Dress",price:2500,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",brand:"Zara",fabric:"Silk",rating:"4.5⭐",info:"Perfect for parties"},
+{name:"Floral Summer Dress",price:1800,img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c",brand:"H&M",fabric:"Cotton",rating:"4.3⭐",info:"Light & comfortable"},
+{name:"Black Evening Gown",price:4000,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",brand:"Gucci",fabric:"Silk",rating:"4.7⭐",info:"Elegant look"},
+{name:"Casual Midi Dress",price:1500,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",brand:"Zudio",fabric:"Cotton",rating:"4.2⭐",info:"Daily wear"},
+{name:"White Maxi Dress",price:2200,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",brand:"Forever21",fabric:"Chiffon",rating:"4.4⭐",info:"Soft & stylish"},
+
+{name:"Denim Dress",price:2700,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246",brand:"Levis",fabric:"Denim",rating:"4.3⭐",info:"Trendy outfit"},
+{name:"Pink Skater Dress",price:1900,img:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d",brand:"H&M",fabric:"Polyester",rating:"4.1⭐",info:"Cute look"},
+{name:"Office Wear Dress",price:2600,img:"https://images.unsplash.com/photo-1516822003754-cca485356ecb",brand:"Van Heusen",fabric:"Cotton",rating:"4.5⭐",info:"Formal style"},
+{name:"Party Wear Gown",price:4500,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",brand:"Zara",fabric:"Silk",rating:"4.8⭐",info:"Premium look"},
+{name:"Casual T-Shirt Dress",price:1400,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",brand:"Zudio",fabric:"Cotton",rating:"4.0⭐",info:"Comfort wear"},
+
+{name:"Sleeveless Dress",price:2100,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",brand:"Forever21",fabric:"Linen",rating:"4.3⭐",info:"Summer special"},
+{name:"Printed Dress",price:1700,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",brand:"H&M",fabric:"Cotton",rating:"4.2⭐",info:"Stylish prints"},
+{name:"Designer Gown",price:5500,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",brand:"Armani",fabric:"Silk",rating:"4.9⭐",info:"Luxury wear"},
+{name:"Winter Dress",price:3000,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",brand:"Zara",fabric:"Wool",rating:"4.5⭐",info:"Warm & comfy"},
+{name:"Beach Dress",price:2000,img:"https://images.unsplash.com/photo-1516822003754-cca485356ecb",brand:"Zudio",fabric:"Cotton",rating:"4.1⭐",info:"Beach wear"},
+
+{name:"Bodycon Dress",price:3200,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246",brand:"Forever21",fabric:"Stretch",rating:"4.4⭐",info:"Modern fit"},
+{name:"Checked Dress",price:1800,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",brand:"H&M",fabric:"Cotton",rating:"4.2⭐",info:"Casual pattern"},
+{name:"Wedding Gown",price:7000,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",brand:"Gucci",fabric:"Silk",rating:"5⭐",info:"Bridal wear"},
+{name:"Office Midi Dress",price:2500,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",brand:"Van Heusen",fabric:"Polyester",rating:"4.3⭐",info:"Office style"},
+
+{name:"Floral Top",price:1200,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",brand:"Zara",fabric:"Cotton",rating:"4.5⭐",info:"Trendy floral design"},
+{name:"Crop Top",price:900,img:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d",brand:"H&M",fabric:"Polyester",rating:"4.3⭐",info:"Stylish crop look"},
+{name:"Casual Top",price:800,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",brand:"Zudio",fabric:"Cotton",rating:"4.4⭐",info:"Daily wear"},
+{name:"Party Top",price:1500,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",brand:"Forever21",fabric:"Silk",rating:"4.6⭐",info:"Perfect for parties"},
+{name:"Sleeveless Top",price:1100,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",brand:"Levis",fabric:"Linen",rating:"4.2⭐",info:"Cool summer wear"},
+
+{name:"Printed Top",price:1000,img:"https://images.unsplash.com/photo-1516822003754-cca485356ecb",brand:"Zara",fabric:"Cotton",rating:"4.1⭐",info:"Attractive prints"},
+{name:"Denim Top",price:1400,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246",brand:"Levis",fabric:"Denim",rating:"4.3⭐",info:"Denim style"},
+{name:"Long Top",price:1300,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",brand:"H&M",fabric:"Polyester",rating:"4.5⭐",info:"Comfortable long fit"},
+{name:"Designer Top",price:2000,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",brand:"Gucci",fabric:"Silk",rating:"4.7⭐",info:"Luxury design"},
+{name:"Off Shoulder Top",price:1600,img:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d",brand:"Zara",fabric:"Cotton",rating:"4.0⭐",info:"Stylish off-shoulder"},
+
+{name:"Tank Top",price:700,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",brand:"Zudio",fabric:"Cotton",rating:"4.2⭐",info:"Basic tank"},
+{name:"Wrap Top",price:1500,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",brand:"Forever21",fabric:"Silk",rating:"4.3⭐",info:"Elegant wrap"},
+{name:"Peplum Top",price:1700,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",brand:"Zara",fabric:"Polyester",rating:"4.8⭐",info:"Trendy peplum"},
+{name:"Winter Top",price:1800,img:"https://images.unsplash.com/photo-1516822003754-cca485356ecb",brand:"H&M",fabric:"Wool",rating:"4.6⭐",info:"Warm wear"},
+
+/* SAREE */
+{name:"Silk Saree",price:3000,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c",page:"women.html",gender:"women",color:"red",discount:20},
+{name:"Cotton Saree",price:1500,img:"https://images.unsplash.com/photo-1593032465171-8a3c4f3c89c9",page:"women.html",gender:"women",color:"white",discount:10},
+{name:"Designer Saree",price:5000,img:"https://images.unsplash.com/photo-1583391733956-6c78276477e9",page:"women.html",gender:"women",color:"black",discount:30},
+{name:"Chiffon Saree",price:2000,img:"https://images.unsplash.com/photo-1583391733956-6c78276477e9",brand:"W",fabric:"Chiffon",rating:"4.2⭐",info:"Soft & flowy"},
+{name:"Party Wear Saree",price:3500,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c",brand:"Manyavar",fabric:"Net",rating:"4.6⭐",info:"Perfect for parties"},
+{name:"Wedding Saree",price:8000,img:"https://images.unsplash.com/photo-1583391733956-6c78276477e9",brand:"Sabyasachi",fabric:"Silk",rating:"5⭐",info:"Bridal collection"},
+{name:"Printed Saree",price:1800,img:"https://images.unsplash.com/photo-1593032465171-8a3c4f3c89c9",brand:"Zudio",fabric:"Cotton",rating:"4.1⭐",info:"Casual printed"},
+{name:"Casual Saree",price:1600,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c",brand:"Pantaloons",fabric:"Cotton",rating:"4.0⭐",info:"Daily wear"},
+
+{name:"Linen Saree",price:2500,img:"https://images.unsplash.com/photo-1583391733956-6c78276477e9",brand:"FabIndia",fabric:"Linen",rating:"4.5⭐",info:"Premium linen"},
+{name:"Embroidered Saree",price:4000,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c",brand:"Biba",fabric:"Net",rating:"4.6⭐",info:"Elegant embroidery"},
+{name:"Festival Saree",price:3000,img:"https://images.unsplash.com/photo-1583391733956-6c78276477e9",brand:"W",fabric:"Silk",rating:"4.7⭐",info:"Festive collection"},
+{name:"Winter Saree",price:3500,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c",brand:"Manyavar",fabric:"Silk Blend",rating:"4.4⭐",info:"Warm & stylish"},
+{name:"Summer Saree",price:1800,img:"https://images.unsplash.com/photo-1593032465171-8a3c4f3c89c9",brand:"Zudio",fabric:"Cotton",rating:"4.2⭐",info:"Lightweight"},
+
+/* MOBILES */
+{name:"iPhone 14 Pro",price:120000,img:"https://images.unsplash.com/photo-1661956600650-8562e9a7a7b1",page:"mobiles.html",gender:"",color:"black",discount:10},
+{name:"Samsung Galaxy S23",price:95000,img:"https://images.unsplash.com/photo-1675802269479-d1c8c272f0a0",page:"mobiles.html",gender:"",color:"black",discount:15},
+{name:"OnePlus 11",price:70000,img:"https://images.unsplash.com/photo-1678552041997-8d8c3f611f38",page:"mobiles.html",gender:"",color:"blue",discount:20},
+{name:"Google Pixel 8",price:85000,img:"https://images.unsplash.com/photo-1682685794051-15f1b1b8c8c0",page:"mobiles.html",gender:"",color:"white",discount:10},
+{name:"iPhone 14 Pro",price:120000,img:"https://images.unsplash.com/photo-1661956600650-8562e9a7a7b1",brand:"Apple",fabric:"Aluminium",rating:"4.9⭐",info:"Latest Apple flagship"},
+{name:"Samsung Galaxy S23",price:95000,img:"https://images.unsplash.com/photo-1675802269479-d1c8c272f0a0",brand:"Samsung",fabric:"Glass",rating:"4.8⭐",info:"High-end Android phone"},
+{name:"OnePlus 11",price:70000,img:"https://images.unsplash.com/photo-1678552041997-8d8c3f611f38",brand:"OnePlus",fabric:"Glass",rating:"4.7⭐",info:"Fast and smooth"},
+{name:"Google Pixel 8",price:85000,img:"https://images.unsplash.com/photo-1682685794051-15f1b1b8c8c0",brand:"Google",fabric:"Aluminium",rating:"4.8⭐",info:"Pure Android experience"},
+{name:"Xiaomi 13 Pro",price:65000,img:"https://images.unsplash.com/photo-1679054387645-1d5a622dbbb1",brand:"Xiaomi",fabric:"Glass",rating:"4.6⭐",info:"Value for money"},
+
+{name:"Realme GT 3",price:50000,img:"https://images.unsplash.com/photo-1683310639936-0c8b2d2efc42",brand:"Realme",fabric:"Plastic",rating:"4.5⭐",info:"Affordable flagship"},
+{name:"Oppo Find X6",price:75000,img:"https://images.unsplash.com/photo-1682805212423-fc184c47b5b9",brand:"Oppo",fabric:"Glass",rating:"4.7⭐",info:"Sleek design"},
+{name:"Vivo X90 Pro",price:72000,img:"https://images.unsplash.com/photo-1682900315470-1a7e4a7efb2c",brand:"Vivo",fabric:"Glass",rating:"4.6⭐",info:"Excellent camera"},
+{name:"iPhone 13",price:85000,img:"https://images.unsplash.com/photo-1661956600650-8562e9a7a7b1",brand:"Apple",fabric:"Aluminium",rating:"4.8⭐",info:"Previous generation iPhone"},
+{name:"Samsung Galaxy Note 20",price:70000,img:"https://images.unsplash.com/photo-1675802269479-d1c8c272f0a0",brand:"Samsung",fabric:"Glass",rating:"4.5⭐",info:"Stylus support"},
+
+
+
+/* LAPTOPS */
+{name:"MacBook Air M2",price:95000,img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8",page:"laptops.html",gender:"",color:"silver",discount:10},
+{name:"Dell XPS 13",price:90000,img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853",page:"laptops.html",gender:"",color:"silver",discount:15},
+{name:"Acer Aspire 7",price:70000,img:"https://images.unsplash.com/photo-1518779578993-ec3579fee39f",brand:"Acer",fabric:"Plastic",rating:"4.3⭐",info:"Budget gaming"},
+{name:"MacBook Pro M3",price:140000,img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8",brand:"Apple",fabric:"Aluminium",rating:"4.9⭐",info:"Professional use"},
+{name:"Dell Inspiron",price:55000,img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853",brand:"Dell",fabric:"Plastic",rating:"4.2⭐",info:"Daily usage"},
+{name:"HP Omen",price:115000,img:"https://images.unsplash.com/photo-1603302576837-37561b2e2302",brand:"HP",fabric:"Metal",rating:"4.6⭐",info:"Gaming laptop"},
+{name:"Lenovo IdeaPad",price:60000,img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c",brand:"Lenovo",fabric:"Plastic",rating:"4.3⭐",info:"Affordable & reliable"},
+
+{name:"Asus VivoBook",price:58000,img:"https://images.unsplash.com/photo-1518779578993-ec3579fee39f",brand:"Asus",fabric:"Plastic",rating:"4.2⭐",info:"Slim design"},
+{name:"Acer Nitro 5",price:80000,img:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7",brand:"Acer",fabric:"Metal",rating:"4.5⭐",info:"Gaming performance"},
+{name:"MacBook Air M1",price:85000,img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8",brand:"Apple",fabric:"Aluminium",rating:"4.7⭐",info:"Best battery life"},
+{name:"Dell G15",price:95000,img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853",brand:"Dell",fabric:"Metal",rating:"4.6⭐",info:"Gaming ready"},
+{name:"HP 14s",price:50000,img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c",brand:"HP",fabric:"Plastic",rating:"4.1⭐",info:"Budget laptop"},
+
+{name:"Lenovo Yoga",price:100000,img:"https://images.unsplash.com/photo-1518779578993-ec3579fee39f",brand:"Lenovo",fabric:"Metal",rating:"4.6⭐",info:"2-in-1 laptop"},
+{name:"Asus ZenBook",price:95000,img:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7",brand:"Asus",fabric:"Metal",rating:"4.7⭐",info:"Premium ultrabook"},
+{name:"Acer Swift 3",price:75000,img:"https://images.unsplash.com/photo-1518779578993-ec3579fee39f",brand:"Acer",fabric:"Metal",rating:"4.4⭐",info:"Lightweight"},
+/* ELECTRONICS */
+{name:"Wireless Headphones",price:2500,img:"https://images.unsplash.com/photo-1512499617640-c2f999fe2f64",page:"eaccessories.html",gender:"",color:"black",discount:20},
+{name:"Smart Watch",price:4500,img:"https://images.unsplash.com/photo-1587574293340-0f16a1d79b99",page:"eaccessories.html",gender:"",color:"black",discount:15},
+{name:"External Hard Drive 1TB",price:3200,img:"https://images.unsplash.com/photo-1585238342020-1e99baf11bbf",brand:"Seagate",fabric:"Plastic",rating:"4.4⭐",info:"Portable storage"},
+{name:"USB-C Hub",price:1500,img:"https://images.unsplash.com/photo-1585079542860-d79292a6b929",brand:"Anker",fabric:"Aluminium",rating:"4.5⭐",info:"Multiport connectivity"},
+{name:"Laptop Stand",price:1200,img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3",brand:"AmazonBasics",fabric:"Aluminium",rating:"4.4⭐",info:"Ergonomic design"},
+{name:"Wireless Charger",price:900,img:"https://images.unsplash.com/photo-1587574293340-0f16a1d79b99",brand:"Samsung",fabric:"Plastic",rating:"4.3⭐",info:"Fast charging"},
+{name:"Action Camera",price:9000,img:"https://images.unsplash.com/photo-1585238342020-1e99baf11bbf",brand:"GoPro",fabric:"Plastic",rating:"4.8⭐",info:"Waterproof & durable"},
+
+{name:"Smartphone Stand",price:800,img:"https://images.unsplash.com/photo-1585079542860-d79292a6b929",brand:"Generic",fabric:"Plastic",rating:"4.2⭐",info:"Desk accessory"},
+{name:"VR Headset",price:18000,img:"https://images.unsplash.com/photo-1593784991906-9b3a4a1a6e8b",brand:"Oculus",fabric:"Plastic",rating:"4.7⭐",info:"Immersive experience"},
+{name:"Portable Projector",price:22000,img:"https://images.unsplash.com/photo-1593642532400-2682810df593",brand:"Anker",fabric:"Plastic",rating:"4.5⭐",info:"HD projection"},
+{name:"Wireless Earbuds",price:3500,img:"https://images.unsplash.com/photo-1512499617640-c2f999fe2f64",brand:"Apple",fabric:"Plastic",rating:"4.6⭐",info:"Compact & sleek"},
+{name:"Smart LED Bulb",price:800,img:"https://images.unsplash.com/photo-1585238342020-1e99baf11bbf",brand:"Philips",fabric:"Plastic",rating:"4.3⭐",info:"Wi-Fi controlled"},
+{id:16,name:"Gaming Headset",price:3000,img:"https://images.unsplash.com/photo-1593642532400-2682810df593",brand:"HyperX",fabric:"Plastic",rating:"4.5⭐",info:"Surround sound"},
+{id:17,name:"Portable SSD 500GB",price:6500,img:"https://images.unsplash.com/photo-1587574293340-0f16a1d79b99",brand:"Samsung",fabric:"Metal",rating:"4.7⭐",info:"Fast transfer speed"},
+{id:18,name:"HD Webcam",price:1800,img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3",brand:"Logitech",fabric:"Plastic",rating:"4.4⭐",info:"1080p video"},
+{id:19,name:"Tablet Stand",price:1200,img:"https://images.unsplash.com/photo-1585079542860-d79292a6b929",brand:"Generic",fabric:"Plastic",rating:"4.2⭐",info:"Adjustable angles"},
+{id:20,name:"Power Bank 20000mAh",price:2500,img:"https://images.unsplash.com/photo-1593784991906-9b3a4a1a6e8b",brand:"Mi",fabric:"Plastic",rating:"4.6⭐",info:"High capacity"},
+
+/* FASHION ACCESSORIES */
+{name:"Leather Belt",price:800,img:"https://images.unsplash.com/photo-1600180758890-6b94519a8ba6",page:"accessories.html",gender:"",color:"black",discount:10},
+{name:"Sunglasses",price:1200,img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083",page:"accessories.html",gender:"",color:"black",discount:15},
+{name:"Wrist Watch",price:2500,img:"https://images.unsplash.com/photo-1518546305927-5a555bb7020d",page:"accessories.html",gender:"",color:"silver",discount:20}
+
+];
+/* SEARCH + FILTER */
+document.getElementById("searchInput").addEventListener("keyup", applyFilters);
+
+function applyFilters(){
+
+const text = document.getElementById("searchInput").value.toLowerCase();
+const gender = document.getElementById("filterGender").value;
+const color = document.getElementById("filterColor").value;
+const discount = parseInt(document.getElementById("filterDiscount").value);
+const minPrice = document.getElementById("minPrice").value;
+const maxPrice = document.getElementById("maxPrice").value;
+
+let filtered = allProducts;
+
+if(text){
+filtered = filtered.filter(p => p.name.toLowerCase().includes(text));
+}
+
+if(gender) filtered = filtered.filter(p => p.gender === gender);
+if(color) filtered = filtered.filter(p => p.color === color);
+if(discount) filtered = filtered.filter(p => p.discount >= discount);
+if(minPrice) filtered = filtered.filter(p => p.price >= Number(minPrice));
+if(maxPrice) filtered = filtered.filter(p => p.price <= Number(maxPrice));
+
+renderProducts(filtered);
+}
+
+function renderProducts(data){
+
+let html="";
+
+if(data.length===0){
+html="<h2>No Product Found ❌</h2>";
+}else{
+data.forEach(p=>{
+html+=`
+<div class="productCard">
+<img src="${p.img}">
+<h4>${p.name}</h4>
+<p>₹${p.price}</p>
+<p>${p.discount}% OFF</p>
+<button onclick="window.location.href='${p.page}'">View</button>
+</div>
+`;
+});
+}
+
+document.getElementById("searchResults").innerHTML=html;
+}
+
+</script>
+
+</body>
+</html>

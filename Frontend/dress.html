@@ -1,0 +1,205 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blazers</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:linear-gradient(to right,#141e30,#243b55);
+  color:white;
+}
+
+h1{
+  text-align:center;
+  padding:20px;
+  color:#ffd700;
+}
+
+#count{
+  text-align:center;
+}
+
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  width:250px;
+  background:rgba(255,255,255,0.08);
+  border-radius:15px;
+  padding:15px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 20px gold;
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.info{
+  font-size:13px;
+  color:#ccc;
+  text-align:left;
+  margin-top:3px;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:gold;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ffcc00;
+}
+
+.cart-btn{
+  display:block;
+  margin:20px auto;
+  width:200px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Women Dresses</h1>
+<h3 id="count">Cart: 0</h3>
+
+<div class="container" id="products"></div>
+
+<button class="cart-btn" onclick="goCart()">Go to Cart</button>
+
+<script>
+
+/* 🔥 LOGIN CHECK */
+const userId = localStorage.getItem("userId");
+
+if(!userId){
+  alert("Please login first");
+  window.location.href="login.html";
+}
+
+/* 🔥 PRODUCTS (REPLACED WITH WOMEN DRESSES) */
+const blazers = [
+{id:1,name:"Red Party Dress",price:2500,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",brand:"Zara",fabric:"Silk",rating:"4.5⭐",info:"Perfect for parties"},
+{id:2,name:"Floral Summer Dress",price:1800,img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c",brand:"H&M",fabric:"Cotton",rating:"4.3⭐",info:"Light & comfortable"},
+{id:3,name:"Black Evening Gown",price:4000,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",brand:"Gucci",fabric:"Silk",rating:"4.7⭐",info:"Elegant look"},
+{id:4,name:"Casual Midi Dress",price:1500,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",brand:"Zudio",fabric:"Cotton",rating:"4.2⭐",info:"Daily wear"},
+{id:5,name:"White Maxi Dress",price:2200,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",brand:"Forever21",fabric:"Chiffon",rating:"4.4⭐",info:"Soft & stylish"},
+
+{id:6,name:"Denim Dress",price:2700,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246",brand:"Levis",fabric:"Denim",rating:"4.3⭐",info:"Trendy outfit"},
+{id:7,name:"Pink Skater Dress",price:1900,img:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d",brand:"H&M",fabric:"Polyester",rating:"4.1⭐",info:"Cute look"},
+{id:8,name:"Office Wear Dress",price:2600,img:"https://images.unsplash.com/photo-1516822003754-cca485356ecb",brand:"Van Heusen",fabric:"Cotton",rating:"4.5⭐",info:"Formal style"},
+{id:9,name:"Party Wear Gown",price:4500,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",brand:"Zara",fabric:"Silk",rating:"4.8⭐",info:"Premium look"},
+{id:10,name:"Casual T-Shirt Dress",price:1400,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",brand:"Zudio",fabric:"Cotton",rating:"4.0⭐",info:"Comfort wear"},
+
+{id:11,name:"Sleeveless Dress",price:2100,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",brand:"Forever21",fabric:"Linen",rating:"4.3⭐",info:"Summer special"},
+{id:12,name:"Printed Dress",price:1700,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",brand:"H&M",fabric:"Cotton",rating:"4.2⭐",info:"Stylish prints"},
+{id:13,name:"Designer Gown",price:5500,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",brand:"Armani",fabric:"Silk",rating:"4.9⭐",info:"Luxury wear"},
+{id:14,name:"Winter Dress",price:3000,img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",brand:"Zara",fabric:"Wool",rating:"4.5⭐",info:"Warm & comfy"},
+{id:15,name:"Beach Dress",price:2000,img:"https://images.unsplash.com/photo-1516822003754-cca485356ecb",brand:"Zudio",fabric:"Cotton",rating:"4.1⭐",info:"Beach wear"},
+
+{id:16,name:"Bodycon Dress",price:3200,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246",brand:"Forever21",fabric:"Stretch",rating:"4.4⭐",info:"Modern fit"},
+{id:17,name:"Checked Dress",price:1800,img:"https://images.unsplash.com/photo-1491553895911-0055eca6402d",brand:"H&M",fabric:"Cotton",rating:"4.2⭐",info:"Casual pattern"},
+{id:18,name:"Wedding Gown",price:7000,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38",brand:"Gucci",fabric:"Silk",rating:"5⭐",info:"Bridal wear"},
+{id:19,name:"Office Midi Dress",price:2500,img:"https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb",brand:"Van Heusen",fabric:"Polyester",rating:"4.3⭐",info:"Office style"},
+{id:20,name:"Premium Party Dress",price:6000,img:"https://images.unsplash.com/photo-1521334884684-d80222895322",brand:"Armani",fabric:"Silk",rating:"4.9⭐",info:"Luxury fashion"}
+];
+
+/* 🔥 RENDER */
+function renderProducts(){
+let html="";
+blazers.forEach(p=>{
+html+=`
+<div class="card">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+
+<div class="info">Brand: ${p.brand}</div>
+<div class="info">Fabric: ${p.fabric}</div>
+<div class="info">Rating: ${p.rating}</div>
+<div class="info">${p.info}</div>
+
+<button onclick="add(${p.id})">Add to Cart</button>
+</div>
+`;
+});
+document.getElementById("products").innerHTML=html;
+}
+
+/* बाकी code SAME */
+function add(id){
+
+const userId = localStorage.getItem("userId");
+
+if(!userId){
+  alert("Login first");
+  return;
+}
+
+const item = blazers.find(p=>p.id===id);
+
+fetch("http://localhost:3000/api/cart/add",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+userId,
+product:{
+name:item.name,
+price:item.price
+}
+})
+})
+.then(res=>res.json())
+.then(data=>{
+alert("Added to cart ✅");
+loadCount();
+})
+.catch(err=>{
+console.log(err);
+alert("Error ❌");
+});
+}
+
+function loadCount(){
+fetch(`http://localhost:3000/api/cart/${userId}`)
+.then(res=>res.json())
+.then(data=>{
+let total=0;
+(data.products||[]).forEach(p=>total+=p.qty);
+document.getElementById("count").innerText="Cart: "+total;
+});
+}
+
+function goCart(){
+window.location.href="cart.html";
+}
+
+renderProducts();
+loadCount();
+
+</script>
+
+</body>
+</html>

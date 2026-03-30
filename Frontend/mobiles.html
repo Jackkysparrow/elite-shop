@@ -1,0 +1,207 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mobile Phones</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:linear-gradient(to right,#141e30,#243b55);
+  color:white;
+}
+
+h1{
+  text-align:center;
+  padding:20px;
+  color:#ffd700;
+}
+
+#count{
+  text-align:center;
+}
+
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  width:250px;
+  background:rgba(255,255,255,0.08);
+  border-radius:15px;
+  padding:15px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 20px gold;
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.info{
+  font-size:13px;
+  color:#ccc;
+  text-align:left;
+  margin-top:3px;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:gold;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ffcc00;
+}
+
+.cart-btn{
+  display:block;
+  margin:20px auto;
+  width:200px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Mobile Phones</h1>
+<h3 id="count">Cart: 0</h3>
+
+<div class="container" id="products"></div>
+
+<button class="cart-btn" onclick="goCart()">Go to Cart</button>
+
+<script>
+
+/* 🔥 LOGIN CHECK */
+const userId = localStorage.getItem("userId");
+
+if(!userId){
+  alert("Please login first");
+  window.location.href="login.html";
+}
+
+/* 🔥 PRODUCTS (MOBILES REPLACED) */
+const mobiles = [
+{id:1,name:"iPhone 14 Pro",price:120000,img:"https://images.unsplash.com/photo-1661956600650-8562e9a7a7b1",brand:"Apple",fabric:"Aluminium",rating:"4.9⭐",info:"Latest Apple flagship"},
+{id:2,name:"Samsung Galaxy S23",price:95000,img:"https://images.unsplash.com/photo-1675802269479-d1c8c272f0a0",brand:"Samsung",fabric:"Glass",rating:"4.8⭐",info:"High-end Android phone"},
+{id:3,name:"OnePlus 11",price:70000,img:"https://images.unsplash.com/photo-1678552041997-8d8c3f611f38",brand:"OnePlus",fabric:"Glass",rating:"4.7⭐",info:"Fast and smooth"},
+{id:4,name:"Google Pixel 8",price:85000,img:"https://images.unsplash.com/photo-1682685794051-15f1b1b8c8c0",brand:"Google",fabric:"Aluminium",rating:"4.8⭐",info:"Pure Android experience"},
+{id:5,name:"Xiaomi 13 Pro",price:65000,img:"https://images.unsplash.com/photo-1679054387645-1d5a622dbbb1",brand:"Xiaomi",fabric:"Glass",rating:"4.6⭐",info:"Value for money"},
+
+{id:6,name:"Realme GT 3",price:50000,img:"https://images.unsplash.com/photo-1683310639936-0c8b2d2efc42",brand:"Realme",fabric:"Plastic",rating:"4.5⭐",info:"Affordable flagship"},
+{id:7,name:"Oppo Find X6",price:75000,img:"https://images.unsplash.com/photo-1682805212423-fc184c47b5b9",brand:"Oppo",fabric:"Glass",rating:"4.7⭐",info:"Sleek design"},
+{id:8,name:"Vivo X90 Pro",price:72000,img:"https://images.unsplash.com/photo-1682900315470-1a7e4a7efb2c",brand:"Vivo",fabric:"Glass",rating:"4.6⭐",info:"Excellent camera"},
+{id:9,name:"iPhone 13",price:85000,img:"https://images.unsplash.com/photo-1661956600650-8562e9a7a7b1",brand:"Apple",fabric:"Aluminium",rating:"4.8⭐",info:"Previous generation iPhone"},
+{id:10,name:"Samsung Galaxy Note 20",price:70000,img:"https://images.unsplash.com/photo-1675802269479-d1c8c272f0a0",brand:"Samsung",fabric:"Glass",rating:"4.5⭐",info:"Stylus support"},
+
+{id:11,name:"OnePlus 10 Pro",price:65000,img:"https://images.unsplash.com/photo-1678552041997-8d8c3f611f38",brand:"OnePlus",fabric:"Glass",rating:"4.6⭐",info:"Premium OnePlus device"},
+{id:12,name:"Google Pixel 7a",price:50000,img:"https://images.unsplash.com/photo-1682685794051-15f1b1b8c8c0",brand:"Google",fabric:"Plastic",rating:"4.5⭐",info:"Compact and smart"},
+{id:13,name:"Xiaomi 12T",price:40000,img:"https://images.unsplash.com/photo-1679054387645-1d5a622dbbb1",brand:"Xiaomi",fabric:"Plastic",rating:"4.3⭐",info:"Budget-friendly"},
+{id:14,name:"Realme Narzo 60",price:25000,img:"https://images.unsplash.com/photo-1683310639936-0c8b2d2efc42",brand:"Realme",fabric:"Plastic",rating:"4.2⭐",info:"Entry-level smartphone"},
+{id:15,name:"Oppo Reno 10",price:38000,img:"https://images.unsplash.com/photo-1682805212423-fc184c47b5b9",brand:"Oppo",fabric:"Plastic",rating:"4.3⭐",info:"Stylish design"},
+
+{id:16,name:"Vivo Y100",price:22000,img:"https://images.unsplash.com/photo-1682900315470-1a7e4a7efb2c",brand:"Vivo",fabric:"Plastic",rating:"4.1⭐",info:"Affordable daily phone"},
+{id:17,name:"iPhone SE",price:45000,img:"https://images.unsplash.com/photo-1661956600650-8562e9a7a7b1",brand:"Apple",fabric:"Aluminium",rating:"4.6⭐",info:"Compact iPhone"},
+{id:18,name:"Samsung Galaxy A54",price:30000,img:"https://images.unsplash.com/photo-1675802269479-d1c8c272f0a0",brand:"Samsung",fabric:"Plastic",rating:"4.4⭐",info:"Mid-range phone"},
+{id:19,name:"OnePlus Nord 3",price:32000,img:"https://images.unsplash.com/photo-1678552041997-8d8c3f611f38",brand:"OnePlus",fabric:"Plastic",rating:"4.3⭐",info:"Good for daily use"},
+{id:20,name:"Google Pixel 6",price:40000,img:"https://images.unsplash.com/photo-1682685794051-15f1b1b8c8c0",brand:"Google",fabric:"Plastic",rating:"4.5⭐",info:"Reliable Android phone"}
+];
+
+/* 🔥 RENDER */
+function renderProducts(){
+let html="";
+blazers.forEach(p=>{
+html+=`
+<div class="card">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+
+<div class="info">Brand: ${p.brand}</div>
+<div class="info">Material: ${p.fabric}</div>
+<div class="info">Rating: ${p.rating}</div>
+<div class="info">${p.info}</div>
+
+<button onclick="add(${p.id})">Add to Cart</button>
+</div>
+`;
+});
+document.getElementById("products").innerHTML=html;
+}
+
+/* 🔥 बाकी code SAME */
+function add(id){
+
+const userId = localStorage.getItem("userId");
+
+if(!userId){
+  alert("Login first");
+  return;
+}
+
+const item = blazers.find(p=>p.id===id);
+
+console.log("Sending:", userId, item);
+
+fetch("http://localhost:3000/api/cart/add",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+userId,
+product:{
+name:item.name,
+price:item.price
+}
+})
+})
+.then(res=>res.json())
+.then(data=>{
+alert("Added to cart ✅");
+loadCount();
+})
+.catch(err=>{
+console.log(err);
+alert("Error ❌");
+});
+}
+
+function loadCount(){
+fetch(`http://localhost:3000/api/cart/${userId}`)
+.then(res=>res.json())
+.then(data=>{
+let total=0;
+(data.products||[]).forEach(p=>total+=p.qty);
+document.getElementById("count").innerText="Cart: "+total;
+});
+}
+
+function goCart(){
+window.location.href="cart.html";
+}
+
+renderProducts();
+loadCount();
+
+</script>
+
+</body>
+</html>

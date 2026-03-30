@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Products</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:#111;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+}
+
+.products{
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+
+.product{
+background:white;
+padding:12px;
+border-radius:6px;
+box-shadow:0 0 5px rgba(0,0,0,0.2);
+}
+
+.product img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:5px;
+}
+
+button{
+width:100%;
+background:#2196f3;
+color:white;
+border:none;
+padding:10px;
+border-radius:5px;
+cursor:pointer;
+margin-top:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h2 id="title">Products</h2>
+<button onclick="history.back()">⬅ Back</button>
+</header>
+
+<div class="products" id="products"></div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+/* PRODUCTS DATA */
+
+const items={
+
+shirts:[
+{n:"Cotton Shirt",d:"Premium cotton shirt",p:1299,i:"https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg"},
+{n:"Formal Shirt",d:"Office wear shirt",p:1499,i:"https://images.pexels.com/photos/428340/pexels-photo-428340.jpeg"},
+{n:"Casual Shirt",d:"Comfort casual shirt",p:1199,i:"https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg"}
+],
+
+jeans:[
+{n:"Blue Denim Jeans",d:"Stylish denim jeans",p:1799,i:"https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg"},
+{n:"Black Jeans",d:"Slim fit jeans",p:1899,i:"https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg"},
+{n:"Ripped Jeans",d:"Trendy ripped jeans",p:1999,i:"https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg"}
+],
+
+blazers:[
+{n:"Formal Blazer",d:"Office wear blazer",p:3499,i:"https://images.pexels.com/photos/532220/pexels-photo-532220.jpeg"},
+{n:"Party Blazer",d:"Stylish party blazer",p:3999,i:"https://images.pexels.com/photos/2065202/pexels-photo-2065202.jpeg"},
+{n:"Casual Blazer",d:"Casual blazer",p:2999,i:"https://images.pexels.com/photos/3771069/pexels-photo-3771069.jpeg"}
+]
+
+};
+
+/* GET CATEGORY */
+
+const cat = new URLSearchParams(window.location.search).get("cat");
+
+document.getElementById("title").innerText = cat.toUpperCase();
+
+const container = document.getElementById("products");
+
+/* SHOW PRODUCTS */
+
+items[cat].forEach(x=>{
+
+container.innerHTML+=`
+
+<div class="product">
+
+<img src="${x.i}">
+
+<h4>${x.n}</h4>
+
+<p>${x.d}</p>
+
+<p><b>₹${x.p}</b></p>
+
+<button onclick="add('${x.n}',${x.p})">Add to Cart</button>
+
+</div>
+
+`;
+
+});
+
+/* ADD TO CART */
+
+function add(n,p){
+
+cart.push({name:n,price:p});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+alert("Added to cart");
+
+}
+
+</script>
+
+</body>
+</html>

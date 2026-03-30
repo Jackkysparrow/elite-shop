@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Men's Shirts - Elite Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  font-family:'Poppins', sans-serif;
+  margin:0;
+  background: linear-gradient(to right,#0f2027,#203a43,#2c5364);
+  color:white;
+}
+header{
+  text-align:center;
+  padding:20px;
+  font-size:32px;
+  color:#ffd700;
+}
+#cartIndicator{
+  position:fixed;
+  top:15px;
+  right:20px;
+  background:#92fe9d;
+  color:#111;
+  padding:8px 15px;
+  border-radius:20px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.products{
+  display:flex;
+  flex-wrap:wrap;
+  gap:25px;
+  justify-content:center;
+  margin:30px;
+}
+.product{
+  background: rgba(255,255,255,0.05);
+  border-radius:15px;
+  width:250px;
+  padding:15px;
+}
+.product img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+.product button{
+  margin-top:10px;
+  padding:10px;
+  width:100%;
+  border:none;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
+  background: gold;
+}
+</style>
+</head>
+
+<body>
+
+<header>Men's Shirts</header>
+
+<div id="cartIndicator">Cart (<span id="cartCount">0</span>)</div>
+
+<div class="products" id="productList"></div>
+
+<script>
+
+const shirts = [
+  {id:1, name:"Formal White Shirt", price:1200, img:"img/shirt1.jpg"},
+  {id:2, name:"Casual Blue Shirt", price:950, img:"img/shirt2.jpg"},
+  {id:3, name:"Slim Fit Black Shirt", price:1500, img:"img/shirt3.jpg"}
+];
+
+/* ================= RENDER ================= */
+function renderProducts(){
+  const productList = document.getElementById("productList");
+  productList.innerHTML = "";
+
+  shirts.forEach(shirt=>{
+    productList.innerHTML += `
+      <div class="product">
+        <img src="${shirt.img}">
+        <h3>${shirt.name}</h3>
+        <p>₹${shirt.price}</p>
+        <button onclick="addToCart(${shirt.id})">Add to Cart</button>
+      </div>
+    `;
+  });
+}
+
+/* ================= ADD TO CART (DB) ================= */
+async function addToCart(id){
+
+  const item = shirts.find(p=>p.id == id);
+  // 👉 इथे add कर
+  console.log(item);
+
+  try{
+
+    const res = await fetch("http://localhost:3000/add-to-cart",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body: JSON.stringify({
+        productId: Number(item.id),
+        title: item.name,
+        price: (item.price),
+        image: item.img,
+        userId: "user123"
+      })
+    });
+
+    const data = await res.json();
+
+    alert(data.message);
+
+  }catch(err){
+    console.log("Error:", err);
+    alert("Server error");
+  }
+}
+
+/* ================= GET CART COUNT ================= */
+async function updateCartCount(){
+
+  const res = await fetch("http://localhost:3000/cart/user123");
+  const data = await res.json();
+
+  document.getElementById("cartCount").innerText =
+    data.reduce((total,item)=> total + item.quantity,0);
+}
+
+/* ================= INIT ================= */
+renderProducts();
+updateCartCount();
+
+</script>
+
+</body>
+</html>

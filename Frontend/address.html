@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shipping Address - Elite Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(to right,#0f2027,#203a43,#2c5364);
+color:white;
+}
+
+section{
+padding:40px;
+max-width:700px;
+margin:auto;
+background:rgba(255,255,255,0.05);
+border-radius:15px;
+}
+
+h2{color:#ffd700;text-align:center;}
+
+form{display:flex;flex-direction:column;gap:15px;}
+
+input, select, textarea{
+padding:10px;
+border-radius:10px;
+border:none;
+}
+
+button{
+padding:12px;
+background:linear-gradient(45deg,#ffd700,#ffae00);
+border:none;
+border-radius:12px;
+cursor:pointer;
+}
+
+.orderSummary{
+margin-top:20px;
+background:rgba(255,255,255,0.1);
+padding:15px;
+border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<section>
+
+<h2>Shipping Address</h2>
+
+<!-- ADDRESS OPTION -->
+<div style="margin-bottom:20px;">
+<label>
+<input type="radio" name="addressOption" value="saved" checked onchange="toggleAddress()"> 
+Use Saved Address
+</label>
+
+<br><br>
+
+<label>
+<input type="radio" name="addressOption" value="new" onchange="toggleAddress()"> 
+Enter New Address
+</label>
+</div>
+
+<!-- SAVED ADDRESS -->
+<div id="savedBox" style="background:rgba(0,255,200,0.1); padding:15px; border-radius:10px; margin-bottom:20px;">
+<h3>Saved Address</h3>
+<div id="savedData">Loading...</div>
+
+<!-- ✅ NEW BUTTON -->
+<button onclick="useSavedAddress()" style="margin-top:10px;">
+Proceed to Payment
+</button>
+
+</div>
+
+<form id="addressForm">
+
+<input type="text" id="fullName" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email" required>
+<input type="text" id="phone" placeholder="Mobile" required>
+
+<input type="text" id="address1" placeholder="Address Line 1" required>
+<input type="text" id="address2" placeholder="Address Line 2">
+
+<input type="text" id="city" placeholder="City" required>
+
+<select id="state" required>
+<option value="">Select State</option>
+<option>Maharashtra</option>
+<option>Gujarat</option>
+<option>Delhi</option>
+</select>
+
+<input type="text" id="pincode" placeholder="Pincode" required>
+
+<textarea id="instructions" placeholder="Instructions"></textarea>
+
+<button type="submit">Proceed to Payment</button>
+
+</form>
+
+<div class="orderSummary" id="orderSummary">
+<h3>Order Summary</h3>
+<div id="itemsList"></div>
+<p id="totalAmount"></p>
+</div>
+
+</section>
+
+<script>
+
+const userId = localStorage.getItem("userId");
+const selectedItem = JSON.parse(localStorage.getItem("selectedItem"));
+
+/* TOGGLE */
+function toggleAddress(){
+const option = document.querySelector('input[name="addressOption"]:checked').value;
+
+if(option === "saved"){
+addressForm.style.display = "none";
+savedBox.style.display = "block";
+}else{
+addressForm.style.display = "flex";
+savedBox.style.display = "none";
+}
+}
+
+/* LOAD ADDRESS */
+function loadAddress(){
+fetch(`http://localhost:3000/api/address/${userId}`)
+.then(res=>res.json())
+.then(data=>{
+
+if(!data || !data.fullName){
+savedData.innerHTML = "No saved address ❌";
+return;
+}
+
+savedData.innerHTML = `
+<p><b>${data.fullName}</b></p>
+<p>${data.phone}</p>
+<p>${data.address1}, ${data.address2}</p>
+<p>${data.city}, ${data.state} - ${data.pincode}</p>
+<p>${data.instructions || ""}</p>
+`;
+
+fullName.value = data.fullName || "";
+email.value = data.email || "";
+phone.value = data.phone || "";
+address1.value = data.address1 || "";
+address2.value = data.address2 || "";
+city.value = data.city || "";
+state.value = data.state || "";
+pincode.value = data.pincode || "";
+instructions.value = data.instructions || "";
+
+});
+}
+
+/* ORDER */
+function renderOrder(){
+if(!selectedItem){
+itemsList.innerHTML="No item";
+return;
+}
+
+itemsList.innerHTML = `
+<div>
+${selectedItem.name} x ${selectedItem.qty} = ₹${selectedItem.price * selectedItem.qty}
+</div>
+`;
+
+totalAmount.innerHTML = "Total: ₹"+(selectedItem.price * selectedItem.qty);
+}
+
+/* ✅ SAVED ADDRESS BUTTON */
+function useSavedAddress(){
+fetch(`http://localhost:3000/api/address/${userId}`)
+.then(res=>res.json())
+.then(data=>{
+if(!data || !data.fullName){
+alert("No saved address found ❌");
+return;
+}
+localStorage.setItem("shippingData", JSON.stringify(data));
+window.location.href="payment.html";
+});
+}
+
+/* SUBMIT */
+document.getElementById("addressForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const option = document.querySelector('input[name="addressOption"]:checked').value;
+
+/* SAVED */
+if(option === "saved"){
+useSavedAddress();
+return;
+}
+
+/* NEW */
+const data = {
+userId,
+fullName: fullName.value,
+email: email.value,
+phone: phone.value,
+address1: address1.value,
+address2: address2.value,
+city: city.value,
+state: state.value,
+pincode: pincode.value,
+instructions: instructions.value,
+item:selectedItem
+};
+
+fetch("http://localhost:3000/api/address",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+})
+.then(()=> {
+localStorage.setItem("shippingData", JSON.stringify(data));
+window.location.href="payment.html";
+});
+
+});
+
+loadAddress();
+renderOrder();
+toggleAddress();
+
+</script>
+
+</body>
+</html>

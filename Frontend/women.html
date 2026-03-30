@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Women's Clothing - Elite Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(to right,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+header{
+    text-align:center;
+    padding:20px;
+    font-size:32px;
+    color:#ffd700;
+    text-shadow:0 0 10px #ffd700;
+    background: rgba(0,0,0,0.5);
+}
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    justify-content:center;
+}
+.card{
+    background: rgba(255,255,255,0.05);
+    border-radius:15px;
+    overflow:hidden;
+    width:250px;
+    cursor:pointer;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover{
+    transform: translateY(-8px);
+    box-shadow:0 0 25px #ffd700;
+}
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+.card p{
+    margin:10px 0;
+    font-weight:bold;
+    font-size:18px;
+}
+.back{
+    display:block;
+    text-align:center;
+    margin:20px;
+    color:#ffd700;
+    font-weight:bold;
+    text-decoration:none;
+    font-size:18px;
+    text-shadow:0 0 5px #ffd700;
+}
+</style>
+</head>
+<body>
+
+<header>Women's Clothing</header>
+
+<div class="container">
+    <div class="card" onclick="go('dress')">
+        <img src="C:\Users\ADMIN\Desktop\Eliteshop\Frontend\img\dresses.webp" alt="Dresses">
+        <p>Dresses</p>
+    </div>
+    <div class="card" onclick="go('top')">
+        <img src="C:\Users\ADMIN\Desktop\Eliteshop\Frontend\img\top.webp" alt="Tops">
+        <p>Tops</p>
+    </div>
+    <div class="card" onclick="go('saree')">
+        <img src="C:\Users\ADMIN\Desktop\Eliteshop\Frontend\img\saree.jpg" alt="Sarees">
+        <p>Sarees</p>
+    </div>
+</div>
+
+<a href="index.html" class="back">← Back to Home</a>
+
+<script>
+function go(subcat){
+    if(subcat === "dress"){
+        window.location.href = "dress.html";
+    } else if(subcat === "top"){
+        window.location.href = "top.html";
+    } else if(subcat === "saree"){
+        window.location.href = "saree.html";
+    }
+}
+</script>
+
+</body>
+</html>

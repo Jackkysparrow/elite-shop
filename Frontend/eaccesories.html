@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Accessories - Elite Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(to right,#0f2027,#203a43,#2c5364);
+  color:white;
+}
+header{
+  text-align:center;
+  padding:20px;
+  font-size:32px;
+  color:#ffd700;
+  text-shadow:0 0 10px #ffd700;
+  background: rgba(0,0,0,0.5);
+}
+#cartIndicator{
+  position:fixed;
+  top:15px;
+  right:20px;
+  background:#92fe9d;
+  color:#111;
+  padding:8px 15px;
+  border-radius:20px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+  padding:30px;
+}
+.card{
+  width:250px;
+  background: rgba(255,255,255,0.05);
+  border-radius:15px;
+  overflow:hidden;
+  text-align:center;
+  box-shadow:0 5px 20px rgba(0,0,0,0.5);
+  transition:0.3s;
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 25px #ffd700;
+}
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+.card h3{margin:10px 0;color:#ffd700;}
+.card p{font-size:14px;margin:5px;}
+button{
+  margin:10px;
+  padding:10px;
+  width:90%;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(45deg,#ffd700,#ffae00);
+  color:#111;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{
+  transform:scale(1.05);
+}
+.back{
+  display:block;
+  text-align:center;
+  margin:20px;
+  color:#ffd700;
+  font-weight:bold;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>Fashion Accessories</header>
+
+<div id="cartIndicator">Cart (<span id="cartCount">0</span>)</div>
+
+<div class="container" id="products"></div>
+
+<a href="index.html" class="back">← Back to Home</a>
+
+<script>
+
+// 20 Accessories
+const products = [
+{id:1,name:"Leather Wallet",brand:"Fossil",price:1500,rating:4.5,img:"img/acc1.jpg",desc:"Premium leather wallet"},
+{id:2,name:"Sunglasses",brand:"RayBan",price:2500,rating:4.7,img:"img/acc2.jpg",desc:"Stylish UV protection glasses"},
+{id:3,name:"Handbag",brand:"Lavie",price:2000,rating:4.4,img:"img/acc3.jpg",desc:"Trendy handbag"},
+{id:4,name:"Watch",brand:"Titan",price:3500,rating:4.6,img:"img/acc4.jpg",desc:"Elegant wrist watch"},
+{id:5,name:"Cap",brand:"Nike",price:800,rating:4.2,img:"img/acc5.jpg",desc:"Casual cap"},
+{id:6,name:"Belt",brand:"Levis",price:1200,rating:4.3,img:"img/acc6.jpg",desc:"Leather belt"},
+{id:7,name:"Backpack",brand:"Wildcraft",price:1800,rating:4.5,img:"img/acc7.jpg",desc:"Durable backpack"},
+{id:8,name:"Bracelet",brand:"Zara",price:600,rating:4.1,img:"img/acc8.jpg",desc:"Fashion bracelet"},
+{id:9,name:"Necklace",brand:"Forever21",price:900,rating:4.3,img:"img/acc9.jpg",desc:"Stylish necklace"},
+{id:10,name:"Earrings",brand:"Biba",price:700,rating:4.4,img:"img/acc10.jpg",desc:"Designer earrings"},
+{id:11,name:"Scarf",brand:"H&M",price:500,rating:4.2,img:"img/acc11.jpg",desc:"Warm scarf"},
+{id:12,name:"Hair Band",brand:"Miniso",price:200,rating:4.0,img:"img/acc12.jpg",desc:"Cute hair band"},
+{id:13,name:"Ring",brand:"Zara",price:400,rating:4.1,img:"img/acc13.jpg",desc:"Trendy ring"},
+{id:14,name:"Laptop Bag",brand:"HP",price:2200,rating:4.5,img:"img/acc14.jpg",desc:"Office laptop bag"},
+{id:15,name:"Perfume",brand:"Fogg",price:600,rating:4.3,img:"img/acc15.jpg",desc:"Long lasting fragrance"},
+{id:16,name:"Wallet Clutch",brand:"Lavie",price:1300,rating:4.4,img:"img/acc16.jpg",desc:"Ladies clutch wallet"},
+{id:17,name:"Sports Watch",brand:"Casio",price:2800,rating:4.6,img:"img/acc17.jpg",desc:"Digital sports watch"},
+{id:18,name:"Keychain",brand:"Miniso",price:250,rating:4.0,img:"img/acc18.jpg",desc:"Cute keychain"},
+{id:19,name:"Travel Bag",brand:"Skybags",price:2600,rating:4.5,img:"img/acc19.jpg",desc:"Travel duffle bag"},
+{id:20,name:"Smart Watch",brand:"Noise",price:3000,rating:4.6,img:"img/acc20.jpg",desc:"Smart fitness watch"}
+];
+
+// Cart
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function updateCart(){
+  document.getElementById("cartCount").innerText =
+    cart.reduce((total,item)=>total+item.qty,0);
+}
+
+function renderProducts(){
+  const container = document.getElementById("products");
+  container.innerHTML="";
+  
+  products.forEach(p=>{
+    const div = document.createElement("div");
+    div.className="card";
+    
+    div.innerHTML=`
+      <img src="${p.img}" alt="${p.name}">
+      <h3>${p.name}</h3>
+      <p>Brand: ${p.brand}</p>
+      <p>Price: ₹${p.price}</p>
+      <p>Rating: ${p.rating} ⭐</p>
+      <p>${p.desc}</p>
+      <button onclick="addToCart(${p.id})">Add to Cart</button>
+    `;
+    
+    container.appendChild(div);
+  });
+}
+
+function addToCart(id){
+  const item = products.find(p=>p.id===id);
+  const exist = cart.find(c=>c.id===id);
+
+  if(exist){
+    exist.qty++;
+  } else {
+    cart.push({...item,qty:1});
+  }
+
+  localStorage.setItem("cart",JSON.stringify(cart));
+  updateCart();
+  alert(item.name + " added to cart");
+}
+
+document.getElementById("cartIndicator").onclick = () => {
+  window.location.href="cart.html";
+};
+
+renderProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
